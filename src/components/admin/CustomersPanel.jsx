@@ -38,7 +38,7 @@ function getColumns(onChanged) {
       header: "",
       align: "right",
       render: (user) => (
-        <div className="mt-2 flex flex-wrap gap-2 md:mt-0 md:flex-nowrap md:justify-end">
+        <div className="mt-2 flex flex-wrap gap-2 md:mt-0 md:justify-end lg:flex-nowrap">
           <Link
             href={`${CUSTOMERS_PATH}/${user.id}`}
             aria-label={`Details of ${user.name}`}

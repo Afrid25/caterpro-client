@@ -1,18 +1,18 @@
 import { cn } from "cn";
 
 /**
- * One table for every list. CSS alone turns it into cards on phones and lets it scroll
- * inside its box on tablets. The roles keep it a table for screen readers in both shapes.
+ * One table for every list. CSS alone turns it into cards on phones. Text wraps, so every column
+ * fits next to the buttons. The roles keep it a table for screen readers in both shapes.
  *
  * `columns`: `{ key, header, render?, align?, isCardTitle? }`. Without `render`, `row[key]` is shown.
  * A column with an empty `header`, such as the actions, gets the full card width.
- * On a table that scrolls it stays at the right edge, so its buttons are always in view.
+ * If a table still has to scroll inside its box, that column stays at the right edge.
  */
 export function DataTable({ caption, columns, rows, getRowId = (row) => row.id }) {
   return (
     // `relative` keeps the hidden labels inside the box, or they make the whole page scroll.
     <div className="relative md:overflow-x-auto md:rounded-xl md:border">
-      <table role="table" className="block w-full text-left md:table md:min-w-max md:border-collapse">
+      <table role="table" className="block w-full text-left md:table md:border-collapse">
         <caption className="sr-only">{caption}</caption>
         <thead role="rowgroup" className="sr-only md:not-sr-only md:table-header-group md:bg-muted">
           <tr role="row" className="md:table-row">
@@ -22,7 +22,7 @@ export function DataTable({ caption, columns, rows, getRowId = (row) => row.id }
                 role="columnheader"
                 scope="col"
                 className={cn(
-                  "px-4 py-3 text-sm font-medium whitespace-nowrap text-muted-foreground",
+                  "px-3 py-3 text-sm font-medium text-muted-foreground xl:px-4",
                   align === "right" && "text-right",
                   !header && "md:sticky md:right-0 md:bg-muted"
                 )}
@@ -58,7 +58,7 @@ function Cell({ column, row }) {
     <td
       role="cell"
       className={cn(
-        "min-w-0 md:table-cell md:px-4 md:py-3 md:align-middle",
+        "min-w-0 md:table-cell md:px-3 md:py-3 xl:px-4 md:align-middle",
         hasLabel && "flex items-start justify-between gap-4",
         isCardTitle && "text-lg font-semibold md:text-base md:font-medium",
         align === "right" && "md:text-right",

@@ -39,10 +39,12 @@ export function getPaymentColumns(role, onChanged) {
     ...PEOPLE[role],
     {
       key: "amount",
-      header: "Amount",
-      render: ({ amount, method }) => (
-        <div>
+      header: "Amount and status",
+      // Together in one column, so the status is always in view.
+      render: ({ amount, method, status }) => (
+        <div className="grid justify-items-end gap-1 md:justify-items-start">
           <p className="font-medium">{formatTaka(amount)}</p>
+          <StatusBadge status={status} />
           {method && <p className="text-sm text-muted-foreground">{method}</p>}
         </div>
       ),
@@ -50,9 +52,8 @@ export function getPaymentColumns(role, onChanged) {
     {
       key: "date",
       header: "Date",
-      render: ({ paidAt, createdAt }) => <span className="md:whitespace-nowrap">{formatDateTime(paidAt ?? createdAt)}</span>,
+      render: ({ paidAt, createdAt }) => <span className="lg:whitespace-nowrap">{formatDateTime(paidAt ?? createdAt)}</span>,
     },
-    { key: "status", header: "Status", render: ({ status }) => <StatusBadge status={status} /> },
     {
       key: "actions",
       header: "",
