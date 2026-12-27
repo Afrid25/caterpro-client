@@ -8,7 +8,7 @@ import { redirectIfLoggedIn } from "@/lib/session";
 
 export const metadata = { title: "Register | CaterPro" };
 
-const FIELD_COUNT = 5;
+const FIELD_COUNT = 6;
 
 async function RegisterSection({ searchParams }) {
   const returnTo = getSafeReturnPath((await searchParams).returnTo);

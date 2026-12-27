@@ -5,12 +5,17 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { FormField } from "@/components/shared/FormField";
+import { ImagePicker } from "@/components/shared/ImagePicker";
 import { Button } from "@/components/ui/button";
 import { useAfterLogin } from "@/hooks/useAfterLogin";
+import { usePhotoChoice } from "@/hooks/usePhotoChoice";
+import { apiFetch } from "@/lib/api";
+import { clearApiToken } from "@/lib/apiToken";
 import { authClient } from "@/lib/authClient";
 import { getAuthErrorMessage, isEmailTaken } from "@/lib/authErrors";
 import { withReturnPath } from "@/lib/returnPath";
 import { registerFormSchema } from "@/lib/schemas/auth";
+import { uploadPhoto } from "@/lib/uploadPhoto";
 import { FormAlert } from "./AuthCard";
 import { PasswordField } from "./PasswordField";
 import { PasswordRules } from "./PasswordRules";
@@ -28,8 +33,23 @@ function EmailTakenMessage({ loginHref }) {
   );
 }
 
+/** Needs the new account, so it runs after sign-up. Gives false when the photo could not be saved. */
+async function savePhoto(file) {
+  try {
+    clearApiToken();
+    const image = await uploadPhoto(file);
+    await apiFetch("/users/me", { method: "PATCH", body: { image } });
+    return true;
+  } catch (error) {
+    console.error("Saving the profile photo failed", error);
+    return false;
+  }
+}
+
 export function RegisterForm({ returnTo }) {
   const openNextPage = useAfterLogin(returnTo);
+  const { refetch: refetchSession } = authClient.useSession();
+  const { file: photo, previewUrl, choosePhoto } = usePhotoChoice();
   const form = useForm({ resolver: zodResolver(registerFormSchema), defaultValues: EMPTY_FORM });
   const { errors, isSubmitting } = form.formState;
   const password = useWatch({ control: form.control, name: "password" });
@@ -48,9 +68,14 @@ export function RegisterForm({ returnTo }) {
       form.setError("root", { message: getAuthErrorMessage(error) });
       return;
     }
+    const isPhotoSaved = photo ? await savePhoto(photo) : true;
+    // The session was read before the photo was saved, so the navbar needs it again.
+    if (photo && isPhotoSaved) await refetchSession();
+
     // Next.js keeps a left page in memory, so empty the password fields.
     form.reset();
     toast.success("Your account is ready.");
+    if (!isPhotoSaved) toast.error("Your photo could not be saved. You can add it later.");
     openNextPage();
   }
 
@@ -91,6 +116,13 @@ export function RegisterForm({ returnTo }) {
         autoComplete="new-password"
         error={errors.confirmPassword?.message}
         {...form.register("confirmPassword")}
+      />
+      <ImagePicker
+        id="photo"
+        label="Photo (optional)"
+        previewUrl={previewUrl}
+        onFile={choosePhoto}
+        disabled={isSubmitting}
       />
       <Button type="submit" isLoading={isSubmitting} className="w-full">
         Create account
