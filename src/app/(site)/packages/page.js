@@ -1,22 +1,11 @@
 import { Suspense } from "react";
-import { PackageBrowser } from "@/components/packages/PackageBrowser";
 import { PackageGridSkeleton } from "@/components/packages/PackageGrid";
-import { getPackagesApiPath, readPackageView } from "@/components/packages/packageQuery";
-import { serverGet } from "@/lib/serverApi";
+import { PackageList } from "@/components/packages/PackageList";
 
 export const metadata = {
   title: "Catering packages | CaterPro",
   description: "Fixed-price catering packages for weddings, offices, birthdays, outdoor events and families.",
 };
-
-async function Packages({ searchParams }) {
-  const view = readPackageView(await searchParams);
-  const [result, categories] = await Promise.all([
-    serverGet(getPackagesApiPath(view)),
-    serverGet("/categories"),
-  ]);
-  return <PackageBrowser view={view} result={result} categories={categories.data ?? []} />;
-}
 
 export default function PackagesPage({ searchParams }) {
   return (
@@ -26,7 +15,7 @@ export default function PackagesPage({ searchParams }) {
         Every price is fixed and per person. Choose a package, then request your date.
       </p>
       <Suspense fallback={<PackageGridSkeleton />}>
-        <Packages searchParams={searchParams} />
+        <PackageList searchParams={searchParams} />
       </Suspense>
     </div>
   );

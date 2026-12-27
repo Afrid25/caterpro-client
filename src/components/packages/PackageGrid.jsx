@@ -5,17 +5,20 @@ import { PackageCardSkeleton } from "@/components/shared/Skeletons";
 import { buttonVariants } from "@/components/ui/button";
 import { getClearedView, getPackagesHref, getPlanQuery, PACKAGES_PER_PAGE } from "./packageQuery";
 
-const GRID = "grid gap-5 md:grid-cols-2 lg:grid-cols-3";
+// The dashboard has less room than the public page, so the width of the list counts too.
+const GRID = "grid gap-5 md:@md:grid-cols-2 lg:@2xl:grid-cols-3";
 const CARD_SIZES = "(min-width: 1024px) 290px, (min-width: 768px) 50vw, 100vw";
 const SKELETONS = Array.from({ length: PACKAGES_PER_PAGE }, (_, index) => index);
 
 export function PackageGridSkeleton() {
   return (
-    <div role="status" className={GRID}>
+    <div role="status" className="@container">
       <span className="sr-only">Loading packages</span>
-      {SKELETONS.map((key) => (
-        <PackageCardSkeleton key={key} />
-      ))}
+      <div className={GRID}>
+        {SKELETONS.map((key) => (
+          <PackageCardSkeleton key={key} />
+        ))}
+      </div>
     </div>
   );
 }
@@ -46,12 +49,14 @@ export function PackageGrid({ packages, total, view, hasFilters }) {
 
   const planQuery = getPlanQuery(view);
   return (
-    <ul aria-label="Packages" className={GRID}>
-      {packages.map((item) => (
-        <li key={item.id}>
-          <PackageCard item={item} sizes={CARD_SIZES} query={planQuery} />
-        </li>
-      ))}
-    </ul>
+    <div className="@container">
+      <ul aria-label="Packages" className={GRID}>
+        {packages.map((item) => (
+          <li key={item.id}>
+            <PackageCard item={item} sizes={CARD_SIZES} query={planQuery} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

@@ -32,13 +32,17 @@ export function readPlan(params) {
   };
 }
 
-/** Reads the address. A bad value falls back to its default, so any address opens a page. */
-export function readPackageView(params) {
+/**
+ * Reads the address. A bad value falls back to its default, so any address opens a page.
+ * `path` is the page that shows the list. Every link of the view stays on it.
+ */
+export function readPackageView(params, path = PACKAGES_PATH) {
   const minPrice = readNumber(params.minPrice, 0, MAX_PRICE);
   const maxPrice = readNumber(params.maxPrice, 0, MAX_PRICE);
   const isPriceOrderWrong = minPrice !== null && maxPrice !== null && minPrice > maxPrice;
 
   return {
+    path,
     search: readText(params.search, MAX_SEARCH_LENGTH),
     category: readText(params.category, MAX_SLUG_LENGTH),
     minPrice: isPriceOrderWrong ? null : minPrice,
@@ -60,8 +64,8 @@ function withQuery(path, values) {
 }
 
 /** The address of a view. Defaults are left out. */
-export function getPackagesHref({ sort, page, ...view }) {
-  return withQuery(PACKAGES_PATH, {
+export function getPackagesHref({ path, sort, page, ...view }) {
+  return withQuery(path, {
     ...view,
     sort: sort === SORT_OPTIONS[0].value ? null : sort,
     page: page > 1 ? page : null,
@@ -69,8 +73,8 @@ export function getPackagesHref({ sort, page, ...view }) {
 }
 
 /** The same view without filters. The event details are not filters, so they stay. */
-export function getClearedView({ eventDate, guests }) {
-  return { ...readPackageView({}), eventDate, guests };
+export function getClearedView({ path, eventDate, guests }) {
+  return { ...readPackageView({}, path), eventDate, guests };
 }
 
 /** Only the names that the API knows. */

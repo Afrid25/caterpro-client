@@ -10,6 +10,7 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { StatCard } from "@/components/shared/StatCard";
 import { buttonVariants } from "@/components/ui/button";
 import { formatTaka } from "@/lib/format";
+import { EXPLORE_PATH } from "./dashboardLinks";
 import { FIVE_CARDS, StatGrid } from "./StatGrid";
 import { StatsScreen } from "./StatsScreen";
 
@@ -47,7 +48,7 @@ export function CustomerOverview() {
           <Cards stats={stats} />
           {stats.totalBookings === 0 ? (
             <EmptyState message="You have no bookings yet. Choose a package to request your date." Icon={CalendarCheck}>
-              <Link href="/packages" className={buttonVariants()}>
+              <Link href={EXPLORE_PATH} className={buttonVariants()}>
                 Explore packages
               </Link>
             </EmptyState>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { CalendarCheck } from "lucide-react";
+import { EXPLORE_PATH } from "@/components/dashboard/dashboardLinks";
 import { DataTable } from "@/components/shared/DataTable";
 import { TabbedList } from "@/components/shared/TabbedList";
 import { buttonVariants } from "@/components/ui/button";
@@ -46,7 +47,7 @@ export function MyBookings() {
       label="Booking lists"
       Icon={CalendarCheck}
       emptyAction={
-        <Link href="/packages" className={buttonVariants()}>
+        <Link href={EXPLORE_PATH} className={buttonVariants()}>
           Explore packages
         </Link>
       }
