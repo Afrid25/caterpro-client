@@ -13,9 +13,13 @@ import { getDhakaDate } from "@/lib/dates";
 import { showFieldErrors } from "@/lib/formErrors";
 import { createBookingFormSchema, getTotalError } from "@/lib/schemas/booking";
 import { BookingFields } from "./BookingFields";
+import { getSentRequestHref } from "./bookingPaths";
+import { PackageGone } from "./PackageGone";
 import { getLiveTotal, TotalBar, TotalPanel } from "./TotalPanel";
 
-const BOOKINGS_PATH = "/dashboard/customer/bookings";
+
+// The package was hidden, removed or switched off while the form was open.
+const PACKAGE_GONE_CODES = ["PACKAGE_UNAVAILABLE", "NOT_FOUND"];
 
 /** `plan` holds what the visitor already chose on the pages before. */
 function getStartValues({ category, minGuests }, plan) {
@@ -26,6 +30,12 @@ function getStartValues({ category, minGuests }, plan) {
     guests: Math.max(plan.guests ?? 0, minGuests),
     specialRequirements: "",
   };
+}
+
+/** False when a price changed meanwhile, or when an earlier try had already arrived with other values. */
+function isSameRequest(booking, values, total) {
+  const names = ["eventType", "eventDate", "location", "guests", "specialRequirements"];
+  return booking.total === total && names.every((name) => booking[name] === values[name]);
 }
 
 /** Sends one booking request for `item`. The body holds no total: the server works it out. */
@@ -58,16 +68,20 @@ export function BookingForm({ item, plan }) {
   async function handleSend(values) {
     setSendError(null);
     try {
-      await apiFetch("/bookings", {
+      const { data } = await apiFetch("/bookings", {
         method: "POST",
         body: { ...values, requestId, packageId: item.id },
       });
       setIsSent(true);
       toast.success("Your request is sent.");
-      router.push(BOOKINGS_PATH);
+      router.push(getSentRequestHref(data.id, isSameRequest(data, values, total)));
     } catch (error) {
       if (!showFieldErrors(error, form)) setSendError(error);
     }
+  }
+
+  if (PACKAGE_GONE_CODES.includes(sendError?.code)) {
+    return <PackageGone message={sendError.message} categoryName={item.category?.name} />;
   }
 
   const submit = form.handleSubmit(handleSend);
