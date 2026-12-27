@@ -1,7 +1,14 @@
 import { createTabbedList } from "@/lib/tabbedList";
 
+export const EVENTS_PATH = "/dashboard/manager/events";
+
+export const isCalendarView = (searchParams) => searchParams.get("view") === "calendar";
+
+/** Without a month it opens the current one. */
+export const getCalendarHref = (month) => `${EVENTS_PATH}?view=calendar${month ? `&month=${month}` : ""}`;
+
 export const eventsList = createTabbedList({
-  path: "/dashboard/manager/events",
+  path: EVENTS_PATH,
   apiPath: "/bookings/managed",
   tabs: [
     {
