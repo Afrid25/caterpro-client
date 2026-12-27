@@ -2,6 +2,7 @@ import { CircleX } from "lucide-react";
 import { Facts } from "@/components/shared/Facts";
 import { MenuList } from "@/components/shared/MenuList";
 import { PlatePhoto } from "@/components/shared/PlatePhoto";
+import { Rating } from "@/components/shared/Rating";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { formatDate, formatDateTime, formatTaka } from "@/lib/format";
 import { BookingProgress } from "./BookingProgress";
@@ -51,6 +52,19 @@ function Price({ booking }) {
 }
 
 /** Only for money that arrived. Before that, the badge at the top says enough. */
+/** The review that the customer wrote, for all three roles. */
+function Review({ review }) {
+  if (!review) return null;
+  return (
+    <section className="rounded-xl border p-5 shadow-card">
+      <h2 className="mb-3 text-lg font-semibold">Review</h2>
+      <Rating value={review.rating} />
+      <p className="mt-2 break-words whitespace-pre-line">{review.comment}</p>
+      <p className="mt-2 text-sm text-muted-foreground">{formatDate(review.createdAt)}</p>
+    </section>
+  );
+}
+
 function Payment({ payment }) {
   if (!payment?.paidAt) return null;
   return (
@@ -98,6 +112,7 @@ export function BookingDetails({ booking, contact, people, notice, children }) {
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
           <Price booking={booking} />
           <Payment payment={booking.payment} />
+          <Review review={booking.review} />
           <BookingProgress booking={booking} people={people} />
           <Facts {...contact} />
         </div>

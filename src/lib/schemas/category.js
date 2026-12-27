@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { getFieldErrors } from "./fieldErrors";
 
 /** Same limits as the server, which checks again. */
 export const categoryFormSchema = z.object({
@@ -7,10 +8,6 @@ export const categoryFormSchema = z.object({
   image: z.string().min(1, "Upload a photo first."),
 });
 
-/** The first message of each field, or an empty object when all are right. */
 export function getCategoryErrors(values) {
-  const { success, error } = categoryFormSchema.safeParse(values);
-  if (success) return {};
-  const { fieldErrors } = z.flattenError(error);
-  return Object.fromEntries(Object.entries(fieldErrors).map(([name, [message]]) => [name, message]));
+  return getFieldErrors(categoryFormSchema, values);
 }

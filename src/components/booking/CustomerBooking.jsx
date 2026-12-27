@@ -9,6 +9,7 @@ import { BookingScreen } from "./BookingScreen";
 import { CancelBooking } from "./CancelBooking";
 import { IssueList } from "./IssueList";
 import { ReportIssue } from "./ReportIssue";
+import { ReviewDialog } from "./ReviewDialog";
 import { SentNotice } from "./SentNotice";
 
 /** One booking for its customer. The buttons follow the flags of the server. */
@@ -37,6 +38,7 @@ export function CustomerBooking() {
           }
         >
           {booking.canPay && <PayButton booking={booking} isDisabled={isLoading} onChanged={refetch} />}
+          {booking.canReview && <ReviewDialog booking={booking} isDisabled={isLoading} onChanged={refetch} />}
           {booking.canCancel && <CancelBooking booking={booking} isDisabled={isLoading} onChanged={refetch} />}
           <ReportIssue booking={booking} isDisabled={isLoading} onChanged={refetch} />
         </BookingDetails>

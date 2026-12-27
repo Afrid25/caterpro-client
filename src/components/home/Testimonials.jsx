@@ -1,26 +1,8 @@
 import { Suspense } from "react";
-import { Star } from "lucide-react";
-import { cn } from "cn";
 import { UserAvatar } from "@/components/layout/UserAvatar";
+import { Rating } from "@/components/shared/Rating";
 import { serverGet } from "@/lib/serverApi";
 import { SwipeRow } from "./SwipeRow";
-
-const STARS = [1, 2, 3, 4, 5];
-
-function Rating({ value }) {
-  return (
-    <p className="flex gap-1">
-      <span className="sr-only">Rated {value} out of 5</span>
-      {STARS.map((star) => (
-        <Star
-          key={star}
-          aria-hidden="true"
-          className={cn("size-4", star <= value ? "fill-primary text-primary" : "text-muted-foreground")}
-        />
-      ))}
-    </p>
-  );
-}
 
 function Review({ review }) {
   const { rating, comment, customerName, customerImage, packageName } = review;

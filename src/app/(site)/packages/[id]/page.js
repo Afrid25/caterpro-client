@@ -3,8 +3,9 @@ import { notFound } from "next/navigation";
 import { BookingPanel } from "@/components/package-details/BookingPanel";
 import { BusinessCard } from "@/components/package-details/BusinessCard";
 import { Gallery } from "@/components/package-details/Gallery";
+import { PackageReviews } from "@/components/package-details/PackageReviews";
 import { PackageSummary } from "@/components/package-details/PackageSummary";
-import { readPlan } from "@/components/packages/packageQuery";
+import { getPackageHref, readNumber, readPlan } from "@/components/packages/packageQuery";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { MenuList } from "@/components/shared/MenuList";
 import { Skeleton } from "@/components/shared/Skeletons";
@@ -12,6 +13,7 @@ import { serverGet } from "@/lib/serverApi";
 
 // A badly formed id gives 400, an unknown or hidden package 404.
 const NOT_FOUND_STATUSES = [400, 404];
+const MAX_REVIEW_PAGE = 10_000;
 const COLUMNS = "grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-10";
 
 // The title and the page need the same package, so one request serves both.
@@ -50,12 +52,14 @@ async function Details({ params, searchParams }) {
   if (error && NOT_FOUND_STATUSES.includes(error.status)) notFound();
   if (error) return <ErrorState title="We could not load this package" error={error} />;
 
+  const query = await searchParams;
+  const plan = readPlan(query);
   return (
     <div className={COLUMNS}>
       <Gallery images={item.images} name={item.name} />
       <div className="grid content-start gap-5 lg:sticky lg:top-24 lg:row-span-2 lg:self-start">
         <PackageSummary item={item} />
-        <BookingPanel item={item} plan={readPlan(await searchParams)} />
+        <BookingPanel item={item} plan={plan} />
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-10">
         <TextSection title="About this package">{item.description}</TextSection>
@@ -65,6 +69,13 @@ async function Details({ params, searchParams }) {
         </section>
         {item.additionalInfo && <TextSection title="Good to know">{item.additionalInfo}</TextSection>}
         {item.manager && <BusinessCard business={item.manager} />}
+        <Suspense fallback={<Skeleton className="h-40" />}>
+          <PackageReviews
+            packageId={item.id}
+            page={readNumber(query.reviews, 1, MAX_REVIEW_PAGE) ?? 1}
+            getHref={(page) => `${getPackageHref(item.id, { ...plan, reviews: page })}#reviews`}
+          />
+        </Suspense>
       </div>
     </div>
   );

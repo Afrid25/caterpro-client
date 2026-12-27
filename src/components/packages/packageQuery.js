@@ -63,6 +63,11 @@ function withQuery(path, values) {
   return query ? `${path}?${query}` : path;
 }
 
+/** The address of one package, with the event details and the page of its reviews. */
+export function getPackageHref(id, values) {
+  return withQuery(`${PACKAGES_PATH}/${id}`, values);
+}
+
 /** The address of a view. Defaults are left out. */
 export function getPackagesHref({ path, sort, page, ...view }) {
   return withQuery(path, {
