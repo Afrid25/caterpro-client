@@ -3,11 +3,11 @@ import { EmptyState } from "@/components/shared/EmptyState";
 import { PackageCard } from "@/components/shared/PackageCard";
 import { PackageCardSkeleton } from "@/components/shared/Skeletons";
 import { buttonVariants } from "@/components/ui/button";
-import { getClearedView, getPackagesHref, getPlanQuery } from "./packageQuery";
+import { getClearedView, getPackagesHref, getPlanQuery, PACKAGES_PER_PAGE } from "./packageQuery";
 
 const GRID = "grid gap-5 md:grid-cols-2 lg:grid-cols-3";
 const CARD_SIZES = "(min-width: 1024px) 290px, (min-width: 768px) 50vw, 100vw";
-const SKELETONS = Array.from({ length: 12 }, (_, index) => index);
+const SKELETONS = Array.from({ length: PACKAGES_PER_PAGE }, (_, index) => index);
 
 export function PackageGridSkeleton() {
   return (

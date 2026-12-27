@@ -1,6 +1,7 @@
 import { MAX_GUESTS, MAX_PRICE, MAX_SEARCH_LENGTH } from "@/lib/constants";
 
 export const PACKAGES_PATH = "/packages";
+export const PACKAGES_PER_PAGE = 9;
 
 /** The first one is the default, so it stays out of the address. */
 export const SORT_OPTIONS = [
@@ -74,7 +75,7 @@ export function getClearedView({ eventDate, guests }) {
 
 /** Only the names that the API knows. */
 export function getPackagesApiPath({ search, category, minPrice, maxPrice, sort, page }) {
-  return withQuery("/packages", { search, category, minPrice, maxPrice, sort, page });
+  return withQuery("/packages", { search, category, minPrice, maxPrice, sort, page, limit: PACKAGES_PER_PAGE });
 }
 
 export function getPlanQuery({ eventDate, guests }) {
