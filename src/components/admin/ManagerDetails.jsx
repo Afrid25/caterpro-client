@@ -1,26 +1,58 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
-import { ErrorState } from "@/components/shared/ErrorState";
+import { EmptyState } from "@/components/shared/EmptyState";
 import { Facts } from "@/components/shared/Facts";
 import { Photo } from "@/components/shared/Photo";
 import { PlateMotif } from "@/components/shared/PlateMotif";
-import { RowsSkeleton } from "@/components/shared/Skeletons";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { buttonVariants } from "@/components/ui/button";
-import { useApi } from "@/hooks/useApi";
 import { formatDate } from "@/lib/format";
+import { adminBookingsList } from "./adminBookings";
 import { ManagerActions } from "./ManagerActions";
 import { MANAGERS_PATH } from "./managerTabs";
+import { PackagesTable } from "./PackagesTable";
+import { RecentBookings } from "./RecentBookings";
+import { RecordScreen } from "./RecordScreen";
 
 function getBadge({ status, user }) {
   if (status !== "approved") return status;
   return user.isActive ? "active" : "inactive";
 }
 
-// TODO S05.1 and S06.1: show the packages, recent bookings and open bookings of this manager.
+function ManagerPackages({ packages, onChanged }) {
+  return (
+    <section className="grid grid-cols-[minmax(0,1fr)] gap-3">
+      <h2 className="text-lg font-semibold">Packages ({packages.length})</h2>
+      {packages.length ? (
+        <PackagesTable rows={packages} onChanged={onChanged} />
+      ) : (
+        <EmptyState message="This manager has no packages yet." />
+      )}
+    </section>
+  );
+}
+
+function ManagerBookings({ manager }) {
+  const { userId, openBookingCount, recentBookings } = manager;
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
+      <RecentBookings bookings={recentBookings} emptyText="This manager has no bookings yet." />
+      {recentBookings.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm text-muted-foreground">Open bookings: {openBookingCount}</p>
+          <Link
+            href={adminBookingsList.getHref({ values: { managerId: userId } })}
+            className={buttonVariants({ variant: "outline" })}
+          >
+            All bookings of this caterer
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Details({ manager, onChanged }) {
   const { businessName, description, contactNumber, address, image, rejectionReason, user } = manager;
 
@@ -66,24 +98,21 @@ function Details({ manager, onChanged }) {
           ]}
         />
       </div>
+      {manager.status === "approved" && (
+        <>
+          <ManagerPackages packages={manager.packages} onChanged={onChanged} />
+          <ManagerBookings manager={manager} />
+        </>
+      )}
     </>
   );
 }
 
 /** One application or manager, with everything an admin needs to decide. */
 export function ManagerDetails() {
-  const { id } = useParams();
-  const { data, error, isLoading, refetch } = useApi(`/managers/${encodeURIComponent(id)}`);
-
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-      <Link href={MANAGERS_PATH} className={buttonVariants({ variant: "ghost", className: "w-fit" })}>
-        <ArrowLeft aria-hidden="true" />
-        All managers
-      </Link>
-      {error && <ErrorState error={error} onRetry={refetch} isRetrying={isLoading} />}
-      {!error && !data && <RowsSkeleton count={3} />}
-      {!error && data && <Details manager={data} onChanged={refetch} />}
-    </div>
+    <RecordScreen listPath={MANAGERS_PATH} listLabel="All managers" getApiPath={(id) => `/managers/${id}`}>
+      {({ record, refetch }) => <Details manager={record} onChanged={refetch} />}
+    </RecordScreen>
   );
 }

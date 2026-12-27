@@ -44,9 +44,15 @@ function getActionKeys({ status, user }) {
   return [];
 }
 
+/** Only the details page knows how many bookings are open. */
+function getOpenBookingsText(count) {
+  if (!count) return "";
+  return `${count} ${count === 1 ? "booking is" : "bookings are"} still open, and nobody can continue them meanwhile. `;
+}
+
 /** The buttons that fit the state of this manager or application. `onChanged` loads it again. */
 export function ManagerActions({ manager, onChanged }) {
-  const { userId, businessName } = manager;
+  const { userId, businessName, openBookingCount } = manager;
   return getActionKeys(manager).map((key) => {
     const { label, path, body, title, description, done, variant, textInput } = ACTIONS[key];
     return (
@@ -56,7 +62,7 @@ export function ManagerActions({ manager, onChanged }) {
         label={label}
         subject={businessName}
         title={title(businessName)}
-        description={description}
+        description={key === "deactivate" ? getOpenBookingsText(openBookingCount) + description : description}
         path={`/managers/${userId}/${path}`}
         body={body}
         doneMessage={done(businessName)}
