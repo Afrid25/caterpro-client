@@ -1,15 +1,20 @@
-import { CalendarCheck, CalendarDays, House, Inbox, Store, UserRound, UtensilsCrossed } from "lucide-react";
+import { CalendarCheck, CalendarDays, House, Inbox, ReceiptText, Store, UserRound, UtensilsCrossed } from "lucide-react";
 
 // A link is added in the step that builds its page, so no link ever opens a missing page.
 const ROLE_LINKS = {
-  customer: [{ href: "/dashboard/customer/bookings", label: "Bookings", Icon: CalendarCheck }],
+  customer: [
+    { href: "/dashboard/customer/bookings", label: "Bookings", Icon: CalendarCheck },
+    { href: "/dashboard/customer/payments", label: "Payments", Icon: ReceiptText },
+  ],
   manager: [
     { href: "/dashboard/manager/bookings", label: "Requests", Icon: Inbox },
     { href: "/dashboard/manager/events", label: "Events", Icon: CalendarDays },
     { href: "/dashboard/manager/packages", label: "Packages", Icon: UtensilsCrossed },
     { href: "/dashboard/manager/profile", label: "Profile", Icon: UserRound },
   ],
-  admin: [{ href: "/dashboard/admin/managers", label: "Managers", Icon: Store }],
+  admin: [
+    { href: "/dashboard/admin/managers", label: "Managers", Icon: Store },
+  ],
 };
 
 const SITE_LINK = { href: "/", label: "Home", Icon: House };

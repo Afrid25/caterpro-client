@@ -3,6 +3,7 @@ import { MAX_SEARCH_LENGTH } from "@/lib/constants";
 /**
  * The address and the API query of a list with tabs, a search and pages.
  * `tabs`: `{ key, label, filter, empty }`. `filter` is the part of the API query that belongs to the tab.
+ * A tab with its own `apiPath` reads that one instead.
  * The first tab is the default. Values that are the default stay out of the address.
  */
 export function createTabbedList({ path, apiPath, tabs }) {
@@ -26,7 +27,7 @@ export function createTabbedList({ path, apiPath, tabs }) {
   }
 
   function getApiPath({ tab, search, page }) {
-    return `${apiPath}?${new URLSearchParams({ ...tab.filter, ...(search && { search }), page })}`;
+    return `${tab.apiPath ?? apiPath}?${new URLSearchParams({ ...tab.filter, ...(search && { search }), page })}`;
   }
 
   return { tabs, readView, getHref, getApiPath };
