@@ -35,12 +35,14 @@ export function WhyChoose() {
         </h2>
         <dl className="mt-8 lg:mt-14">
           {REASONS.map(({ title, text }) => (
-            <div key={title} className="border-t border-background/20">
-              <Reveal className="grid gap-1 py-5 md:grid-cols-2 md:items-baseline md:gap-8 lg:py-6">
-                <dt className="font-heading text-xl font-semibold lg:text-2xl">{title}</dt>
-                <dd className="max-w-lg text-background/80 lg:text-lg">{text}</dd>
-              </Reveal>
-            </div>
+            // The only wrapper: a list of terms allows no second one.
+            <Reveal
+              key={title}
+              className="grid gap-1 border-t border-background/20 py-5 md:grid-cols-2 md:items-baseline md:gap-8 lg:py-6"
+            >
+              <dt className="font-heading text-xl font-semibold lg:text-2xl">{title}</dt>
+              <dd className="max-w-lg text-background/80 lg:text-lg">{text}</dd>
+            </Reveal>
           ))}
         </dl>
       </div>

@@ -19,7 +19,7 @@ export function BusinessCard({ business }) {
       <ul className="mt-4 grid gap-2 text-muted-foreground">
         <li className="flex items-start gap-3">
           <Phone aria-hidden="true" className="mt-1 size-4 shrink-0" />
-          <a href={`tel:${contactNumber}`} className="rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
+          <a href={`tel:${contactNumber}`} className="-my-2.5 inline-flex min-h-11 items-center rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3 focus-visible:ring-ring/50">
             {contactNumber}
           </a>
         </li>

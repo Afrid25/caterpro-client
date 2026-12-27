@@ -24,6 +24,7 @@ function Results({ view, result, filters }) {
 
   return (
     <>
+      <h2 className="sr-only">Results</h2>
       <p role="status" className="font-medium">
         {getCountText(meta.total, view.search)}
       </p>
