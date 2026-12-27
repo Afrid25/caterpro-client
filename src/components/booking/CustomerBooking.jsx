@@ -7,6 +7,8 @@ import { BookingDetails } from "./BookingDetails";
 import { CUSTOMER_BOOKINGS_PATH } from "./bookingPaths";
 import { BookingScreen } from "./BookingScreen";
 import { CancelBooking } from "./CancelBooking";
+import { IssueList } from "./IssueList";
+import { ReportIssue } from "./ReportIssue";
 import { SentNotice } from "./SentNotice";
 
 /** One booking for its customer. The buttons follow the flags of the server. */
@@ -30,11 +32,13 @@ export function CustomerBooking() {
             <>
               {booking.status === "pending" && <SentNotice kind={sentKind} />}
               {booking.canPay && <PaymentNotice payment={booking.payment} isChecking={isLoading} onCheck={refetch} />}
+              <IssueList issues={booking.issues} />
             </>
           }
         >
           {booking.canPay && <PayButton booking={booking} isDisabled={isLoading} onChanged={refetch} />}
           {booking.canCancel && <CancelBooking booking={booking} isDisabled={isLoading} onChanged={refetch} />}
+          <ReportIssue booking={booking} isDisabled={isLoading} onChanged={refetch} />
         </BookingDetails>
       )}
     </BookingScreen>
