@@ -20,6 +20,11 @@ const passwordSchema = z
 
 const emailSchema = z.string().trim().pipe(z.email("Enter a valid email address."));
 
+export const phoneSchema = z
+  .string("Enter your phone number.")
+  .trim()
+  .regex(PHONE_PATTERN, "Enter a Bangladeshi mobile number, such as 01712345678.");
+
 /** What the sign-up request may hold. The server uses this one. */
 export const signUpSchema = z.object({
   name: z
@@ -28,10 +33,7 @@ export const signUpSchema = z.object({
     .min(2, "Enter your name.")
     .max(MAX_NAME_LENGTH, "Use at most 80 characters."),
   email: emailSchema,
-  phone: z
-    .string("Enter your phone number.")
-    .trim()
-    .regex(PHONE_PATTERN, "Enter a Bangladeshi mobile number, such as 01712345678."),
+  phone: phoneSchema,
   password: passwordSchema,
 });
 
