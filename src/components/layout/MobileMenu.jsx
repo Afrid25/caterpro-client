@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
 import { Menu } from "lucide-react";
 import { cn } from "cn";
+import { OpenAssistantButton } from "@/components/assistant/OpenAssistantButton";
 import { SideSheet } from "@/components/shared/SideSheet";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAccount } from "@/hooks/useAccount";
@@ -98,7 +99,8 @@ export function MobileMenu() {
       <nav aria-label="Menu">
         <MenuLinks onNavigate={close} />
       </nav>
-      <div className="mt-auto border-t pt-4">
+      <div className="mt-auto grid gap-2 border-t pt-4">
+        <OpenAssistantButton variant="secondary" onOpen={close} className="w-full" />
         <MenuAccount user={user} onNavigate={close} onLogout={handleLogout} />
       </div>
     </SideSheet>
