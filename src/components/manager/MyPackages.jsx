@@ -16,6 +16,7 @@ import { useApi } from "@/hooks/useApi";
 import { MAX_SEARCH_LENGTH } from "@/lib/constants";
 import { formatTaka } from "@/lib/format";
 import { DeletePackage } from "./DeletePackage";
+import { MenuSheet } from "./MenuSheet";
 import { getMyPackagesHref, MY_PACKAGES_PATH } from "./packagePaths";
 
 const NEW_PATH = `${MY_PACKAGES_PATH}/new`;
@@ -66,6 +67,7 @@ function getColumns(onChanged) {
       align: "right",
       render: (item) => (
         <div className="mt-2 flex flex-wrap gap-2 md:mt-0 md:flex-nowrap md:justify-end">
+          <MenuSheet item={item} />
           <Link
             href={`${MY_PACKAGES_PATH}/${item.id}/edit`}
             aria-label={`Edit ${item.name}`}

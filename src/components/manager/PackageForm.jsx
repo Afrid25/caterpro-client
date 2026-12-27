@@ -81,7 +81,7 @@ export function PackageForm({ item, categories }) {
       <PhotosSection form={form} onUploadingChange={handleUploadingChange} isUploading={isUploading} />
       <PriceSection form={form} />
       <FormSection title="Menu" hint="Everything your guests get. Add at least one item.">
-        <MenuItemsField form={form} />
+        <MenuItemsField form={form} onUploadingChange={handleUploadingChange} isUploading={isUploading} />
       </FormSection>
       <ExtraSection form={form} />
       <div className="sticky bottom-tab-bar z-10 -mx-4 border-t bg-background px-4 py-3 md:bottom-0 md:mx-0 md:px-0">
