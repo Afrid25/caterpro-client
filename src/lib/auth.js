@@ -33,6 +33,20 @@ function readSiteOrigin() {
   return new URL(url).origin;
 }
 
+// Per visitor address. Counted in the database, because every Vercel function has its own memory.
+const rateLimit = {
+  storage: "database",
+  customRules: {
+    "/sign-in/email": { window: 60, max: 10 },
+    "/sign-in/social": { window: 60, max: 10 },
+    "/sign-up/email": { window: 60, max: 5 },
+    // Every page asks for these. They need a valid cookie and hold no secret to guess.
+    "/get-session": false,
+    "/token": false,
+    "/jwks": false,
+  },
+};
+
 export const auth = betterAuth({
   // An https address also makes BetterAuth mark its cookies as Secure.
   baseURL: readSiteOrigin(),
@@ -58,6 +72,7 @@ export const auth = betterAuth({
   // Profile changes go through Express, which validates them.
   disabledPaths: ["/update-user"],
   hooks: { before: checkSignUp },
+  rateLimit,
   onAPIError: { errorURL: "/login" },
   plugins: [
     // No role in the token. Express reads the current role from the database.
