@@ -14,15 +14,9 @@ import { RecordScreen } from "./RecordScreen";
 function Details({ item, onChanged }) {
   const router = useRouter();
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2 lg:items-start">
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
-        <Gallery images={item.images} name={item.name} />
-        <section className="rounded-xl border p-5 shadow-card">
-          <h2 className="mb-4 text-lg font-semibold">Menu</h2>
-          <MenuList items={item.menuItems} />
-        </section>
-      </div>
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-2 lg:grid-rows-[auto_1fr] lg:items-start">
+      <Gallery images={item.images} name={item.name} />
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-5 lg:row-span-2">
         <div>
           <PackageSummary item={item} />
           <StatusBadge status={getPackageStatus(item)} className="mt-4" />
@@ -48,6 +42,10 @@ function Details({ item, onChanged }) {
           ]}
         />
       </div>
+      <section className="rounded-xl border p-5 shadow-card">
+        <h2 className="mb-4 text-lg font-semibold">Menu</h2>
+        <MenuList items={item.menuItems} />
+      </section>
     </div>
   );
 }

@@ -40,8 +40,8 @@ function getColumns(onChanged) {
       header: "",
       align: "right",
       render: (item) => (
-        // Two by two on a tablet, so the buttons do not cover the other columns.
-        <div className="mt-2 flex flex-wrap gap-2 md:mt-0 md:ml-auto md:max-w-44 md:justify-end xl:max-w-none xl:flex-nowrap">
+        // Two by two, so the buttons do not cover the other columns.
+        <div className="mt-2 flex flex-wrap gap-2 md:mt-0 md:ml-auto md:max-w-44 md:justify-end 2xl:max-w-none 2xl:flex-nowrap">
           <Link
             href={`${ADMIN_PACKAGES_PATH}/${item.id}`}
             aria-label={`Details of ${item.name}`}
