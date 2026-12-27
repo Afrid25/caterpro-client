@@ -8,7 +8,7 @@ import { TabbedList } from "@/components/shared/TabbedList";
 import { buttonVariants } from "@/components/ui/button";
 import { useApi } from "@/hooks/useApi";
 import { getAwaitingColumns, getPaymentColumns } from "./paymentColumns";
-import { AWAITING_KEY, managerPaymentsList } from "./paymentLists";
+import { AWAITING_KEY, managerPaymentsList, transactionsList } from "./paymentLists";
 import { RevenueCards } from "./RevenueCards";
 
 function BookingLink({ id, package: item }) {
@@ -55,4 +55,14 @@ function ReceivedPayments({ role, list, search, renderAwaitingAction }) {
 
 export function ManagerPayments() {
   return <ReceivedPayments role="manager" list={managerPaymentsList} renderAwaitingAction={BookingLink} />;
+}
+
+export function Transactions() {
+  return (
+    <ReceivedPayments
+      role="admin"
+      list={transactionsList}
+      search={{ id: "transaction-search", label: "Search transactions", placeholder: "Transaction ID, name or email" }}
+    />
+  );
 }
