@@ -28,8 +28,8 @@ function CardPhoto({ image, isAvailable, sizes }) {
   );
 }
 
-/** `item` is a PackageCard from the API contract. */
-export function PackageCard({ item, sizes = "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" }) {
+/** `item` is a PackageCard from the API contract. `query` goes along to the details page. */
+export function PackageCard({ item, query = "", sizes = "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" }) {
   const { id, name, shortDescription, image, category, pricePerPerson, minGuests, isAvailable } = item;
 
   return (
@@ -49,7 +49,7 @@ export function PackageCard({ item, sizes = "(min-width: 1024px) 25vw, (min-widt
             From {minGuests} guests
           </p>
           <Link
-            href={`/packages/${id}`}
+            href={`/packages/${id}${query && `?${query}`}`}
             aria-label={`View details of ${name}`}
             className={cn(buttonVariants({ variant: "outline" }), "mt-4 w-full")}
           >

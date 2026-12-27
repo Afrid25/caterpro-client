@@ -1,0 +1,57 @@
+import Link from "next/link";
+import { EmptyState } from "@/components/shared/EmptyState";
+import { PackageCard } from "@/components/shared/PackageCard";
+import { PackageCardSkeleton } from "@/components/shared/Skeletons";
+import { buttonVariants } from "@/components/ui/button";
+import { getClearedView, getPackagesHref, getPlanQuery } from "./packageQuery";
+
+const GRID = "grid gap-5 md:grid-cols-2 lg:grid-cols-3";
+const CARD_SIZES = "(min-width: 1024px) 290px, (min-width: 768px) 50vw, 100vw";
+const SKELETONS = Array.from({ length: 12 }, (_, index) => index);
+
+export function PackageGridSkeleton() {
+  return (
+    <div role="status" className={GRID}>
+      <span className="sr-only">Loading packages</span>
+      {SKELETONS.map((key) => (
+        <PackageCardSkeleton key={key} />
+      ))}
+    </div>
+  );
+}
+
+function getEmptyState({ view, total, hasFilters }) {
+  if (total > 0) {
+    return { message: "This page of the list is empty.", action: "Go to the first page", next: { ...view, page: 1 } };
+  }
+  if (hasFilters) {
+    return { message: "No packages match these filters.", action: "Clear filters", next: getClearedView(view) };
+  }
+  return { message: "Packages will appear here soon." };
+}
+
+export function PackageGrid({ packages, total, view, hasFilters }) {
+  if (!packages.length) {
+    const { message, action, next } = getEmptyState({ view, total, hasFilters });
+    return (
+      <EmptyState message={message}>
+        {action && (
+          <Link href={getPackagesHref(next)} className={buttonVariants({ variant: "outline" })}>
+            {action}
+          </Link>
+        )}
+      </EmptyState>
+    );
+  }
+
+  const planQuery = getPlanQuery(view);
+  return (
+    <ul aria-label="Packages" className={GRID}>
+      {packages.map((item) => (
+        <li key={item.id}>
+          <PackageCard item={item} sizes={CARD_SIZES} query={planQuery} />
+        </li>
+      ))}
+    </ul>
+  );
+}
