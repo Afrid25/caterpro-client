@@ -1,9 +1,25 @@
 import "server-only";
 import { betterAuth } from "better-auth";
+import { APIError, createAuthMiddleware } from "better-auth/api";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
 import { mongoClient } from "./mongo";
+import { signUpSchema } from "./schemas/auth";
+
+// BetterAuth checks only the length of a password. A request can also skip the form.
+const checkSignUp = createAuthMiddleware(async (ctx) => {
+  if (ctx.path !== "/sign-up/email") return;
+
+  const result = signUpSchema.safeParse(ctx.body);
+  if (!result.success) {
+    throw new APIError("BAD_REQUEST", { code: "VALIDATION_ERROR", message: result.error.issues[0].message });
+  }
+  // Photos come only from our own upload, after the account exists.
+  if (ctx.body.image) {
+    throw new APIError("BAD_REQUEST", { code: "VALIDATION_ERROR", message: "Add a photo after registering." });
+  }
+});
 
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
@@ -28,6 +44,7 @@ export const auth = betterAuth({
   },
   // Profile changes go through Express, which validates them.
   disabledPaths: ["/update-user"],
+  hooks: { before: checkSignUp },
   onAPIError: { errorURL: "/login" },
   plugins: [
     // No role in the token. Express reads the current role from the database.
