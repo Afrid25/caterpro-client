@@ -18,7 +18,7 @@ function LoadedForms() {
   return (
     <>
       <BusinessProfileForm profile={business.data} />
-      <PersonalProfileForm user={personal.data} />
+      <PersonalProfileForm user={personal.data} privacy="Customers do not see this." />
     </>
   );
 }

@@ -8,7 +8,8 @@ import { personalProfileSchema } from "@/lib/schemas/profile";
 import { FormSection } from "./PackageFormSections";
 import { ProfilePhoto, SaveButton } from "./ProfileFormParts";
 
-export function PersonalProfileForm({ user }) {
+/** `privacy` says who sees these details. */
+export function PersonalProfileForm({ user, privacy }) {
   const { refresh } = useAccount();
   const profileForm = useProfileForm({
     schema: personalProfileSchema,
@@ -28,7 +29,7 @@ export function PersonalProfileForm({ user }) {
 
   return (
     <form noValidate onSubmit={profileForm.onSubmit}>
-      <FormSection title="Personal profile" hint={`Customers do not see this. You log in as ${user.email}.`}>
+      <FormSection title="Personal profile" hint={`${privacy} You log in as ${user.email}.`}>
         <FormAlert message={errors.root?.message} />
         <FormField
           id="personal-name"

@@ -19,6 +19,7 @@ const ROLE_LINKS = {
     { href: EXPLORE_PATH, label: "Explore", Icon: UtensilsCrossed },
     { href: "/dashboard/customer/bookings", label: "Bookings", Icon: CalendarCheck },
     { href: "/dashboard/customer/payments", label: "Payments", Icon: ReceiptText },
+    { href: "/dashboard/customer/profile", label: "Profile", Icon: UserRound },
   ],
   manager: [
     { href: "/dashboard/manager/bookings", label: "Requests", Icon: Inbox },
