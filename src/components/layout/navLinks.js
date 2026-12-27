@@ -5,6 +5,8 @@ export const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
+export const partnerLink = { href: "/become-a-partner", label: "Become a Partner" };
+
 /** Home matches only itself. Other links also match their sub-pages. */
 export function isActivePath(pathname, href) {
   if (href === "/") return pathname === "/";

@@ -23,6 +23,12 @@ export const metadata = {
   description: "Request fixed-price catering packages for your event and pay online after it.",
 };
 
+// "cover" makes env(safe-area-inset-*) work on phones with a notch.
+export const viewport = {
+  viewportFit: "cover",
+  themeColor: "#ffffff",
+};
+
 export default function RootLayout({ children }) {
   return (
     <html

@@ -45,6 +45,7 @@
   --radius-4xl: calc(var(--radius) * 2.6);
   --shadow-card: 0 1px 2px rgb(36 29 28 / 0.06);
   --container-page: 75rem;
+  --spacing-tab-bar: calc(4rem + env(safe-area-inset-bottom));
 }
 
 :root {
