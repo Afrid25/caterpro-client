@@ -32,6 +32,7 @@ const BADGES = {
   available: { label: "Available", Icon: CircleCheck, style: DONE },
   unavailable: { label: "Not available", Icon: Ban, style: CLOSED },
   hidden: { label: "Hidden by an admin", Icon: Ban, style: FAILED },
+  archived: { label: "Archived", Icon: Ban, style: CLOSED },
   cancelled: { label: "Cancelled", Icon: Ban, style: CLOSED },
   refunded: { label: "Refunded", Icon: Undo2, style: CLOSED },
 };

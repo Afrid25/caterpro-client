@@ -14,7 +14,6 @@ import { showFieldErrors } from "@/lib/formErrors";
 import { packageFormSchema } from "@/lib/schemas/package";
 import { MenuItemsField } from "./MenuItemsField";
 import { BasicsSection, ExtraSection, FormSection, PhotosSection, PriceSection } from "./PackageFormSections";
-import { MY_PACKAGES_PATH } from "./packagePaths";
 import { getStartValues, toPackageBody } from "./packageValues";
 
 /** Moves to the first message on the page, also when it belongs to the photos or the menu. */
@@ -39,7 +38,7 @@ function LeaveDialog({ guard }) {
 }
 
 /** One form for a new package and for changing `item`, a ManagedPackage. */
-export function PackageForm({ item, categories }) {
+export function PackageForm({ item, categories, listPath }) {
   const router = useRouter();
   const formRef = useRef(null);
   const [uploadCount, setUploadCount] = useState(0);
@@ -68,8 +67,8 @@ export function PackageForm({ item, categories }) {
         body: toPackageBody(values),
       });
       setIsSaved(true);
-      toast.success(item ? "Your changes are saved." : "Your package is added.");
-      router.push(MY_PACKAGES_PATH);
+      toast.success(item ? "Your changes are saved." : "The package is added.");
+      router.push(listPath);
     } catch (error) {
       if (!showFieldErrors(error, form)) form.setError("root", { message: error.message });
     }
