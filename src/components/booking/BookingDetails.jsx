@@ -6,6 +6,7 @@ import { Rating } from "@/components/shared/Rating";
 import { StatusBadge } from "@/components/shared/StatusBadge";
 import { formatDate, formatDateTime, formatTaka } from "@/lib/format";
 import { BookingProgress } from "./BookingProgress";
+import { PdfButton } from "./PdfButton";
 
 function Header({ booking, children }) {
   const { package: item } = booking;
@@ -21,7 +22,10 @@ function Header({ booking, children }) {
           </div>
         </div>
       </div>
-      <div className="flex flex-wrap gap-2 empty:hidden">{children}</div>
+      <div className="flex flex-wrap gap-2 empty:hidden">
+        {children}
+        <PdfButton booking={booking} />
+      </div>
     </div>
   );
 }

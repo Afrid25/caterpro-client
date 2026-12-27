@@ -30,17 +30,28 @@ async function getRequiredToken() {
   return token;
 }
 
-/**
- * Private API calls from client components. Gives `{ data, meta }` or throws an ApiError.
- * A 401 is retried once with a new token. No failure here logs the user out.
- */
-export async function apiFetch(path, options = {}) {
+/** A 401 is retried once with a new token. No failure here logs the user out. */
+async function sendWithToken(path, options) {
   const token = await getRequiredToken();
   const response = await send(path, options, token);
-  if (response.status !== 401) return readResponse(response);
+  if (response.status !== 401) return response;
 
   dropApiToken(token);
   const retried = await send(path, options, await getRequiredToken());
   if (retried.status === 401) throw createSessionError();
-  return readResponse(retried);
+  return retried;
+}
+
+/** Private API calls from client components. Gives `{ data, meta }` or throws an ApiError. */
+export async function apiFetch(path, options = {}) {
+  return readResponse(await sendWithToken(path, options));
+}
+
+/** A private file as a Blob, or an ApiError. A link cannot send the token, so it is loaded first. */
+export async function apiDownload(path) {
+  const response = await sendWithToken(path, {});
+  if (!response.ok) await readResponse(response);
+  return response.blob().catch(() => {
+    throw createServiceError();
+  });
 }
