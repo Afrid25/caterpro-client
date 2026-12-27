@@ -34,6 +34,7 @@ CaterPro is a catering service management platform. Customers request fixed-pric
 - Search customers and change a customer into a manager or an admin.
 - Manage packages, categories, bookings, reported issues and transactions.
 - See platform numbers and charts.
+- Edit the contact details, social links, footer text and About introduction of the site.
 
 **Everyone who is logged in**
 - The CaterPro Assistant suggests real packages for an event, a number of guests and a budget. It answers 20 messages per day for each user.
@@ -101,7 +102,7 @@ The browser calls the Express API with a short-lived token. The full list is in 
 | Route | Used for |
 |---|---|
 | `/api/auth/*` (this app) | Register, login, logout, session and token |
-| `/api/packages`, `/api/categories`, `/api/reviews` | Public pages |
+| `/api/packages`, `/api/categories`, `/api/reviews`, `/api/settings` | Public pages |
 | `/api/bookings`, `/api/payments` | Requests, events and payments |
 | `/api/stats`, `/api/notifications`, `/api/wishlist` | Dashboards |
 | `/api/assistant` | CaterPro Assistant |

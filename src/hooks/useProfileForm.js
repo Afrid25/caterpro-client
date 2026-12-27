@@ -9,16 +9,16 @@ import { showFieldErrors } from "@/lib/formErrors";
 
 /**
  * A form for saved details. It sends only the fields that changed to `path`, so an old photo from
- * Google, which the server would refuse, stays as it is.
+ * Google, which the server would refuse, stays as it is. `canClear` lets a saved field become empty.
  */
-export function useProfileForm({ schema, startValues, path, message, onSaved }) {
+export function useProfileForm({ schema, startValues, path, message, canClear = false, onSaved }) {
   const [isUploading, setIsUploading] = useState(false);
   const form = useForm({ resolver: zodResolver(schema), defaultValues: startValues });
   const { isDirty, dirtyFields } = form.formState;
 
   async function handleSave(values) {
     const changed = Object.keys(values).filter((name) => dirtyFields[name]);
-    const emptied = changed.filter((name) => values[name] === "");
+    const emptied = canClear ? [] : changed.filter((name) => values[name] === "");
     if (emptied.length > 0) {
       emptied.forEach((name) => form.setError(name, { message: "You can change this, but not remove it." }));
       return;

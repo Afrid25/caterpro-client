@@ -6,6 +6,7 @@ import {
   Inbox,
   LayoutDashboard,
   ReceiptText,
+  Settings,
   Store,
   Tags,
   UserRound,
@@ -41,6 +42,7 @@ const ROLE_LINKS = {
     { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags },
     { href: "/dashboard/admin/bookings", label: "Bookings", Icon: CalendarCheck },
     { href: "/dashboard/admin/transactions", label: "Transactions", Icon: ReceiptText },
+    { href: "/dashboard/admin/settings", label: "Settings", Icon: Settings },
   ],
 };
 

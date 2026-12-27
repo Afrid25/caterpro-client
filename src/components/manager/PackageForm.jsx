@@ -5,8 +5,8 @@ import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { ConfirmDialog } from "@/components/shared/ConfirmDialog";
 import { FieldError } from "@/components/shared/FormField";
+import { LeaveDialog } from "@/components/shared/LeaveDialog";
 import { Button } from "@/components/ui/button";
 import { useLeaveGuard } from "@/hooks/useLeaveGuard";
 import { apiFetch } from "@/lib/api";
@@ -21,20 +21,6 @@ function showFirstError(formElement) {
   const message = formElement.querySelector("[role=alert]");
   message?.parentElement.querySelector("input:not([type=file]), select, textarea, button")?.focus({ preventScroll: true });
   message?.scrollIntoView({ block: "center" });
-}
-
-function LeaveDialog({ guard }) {
-  return (
-    <ConfirmDialog
-      isOpen={guard.leaveTo !== null}
-      onOpenChange={(isOpen) => !isOpen && guard.stay()}
-      title="Leave without saving?"
-      description="Your changes to this package will be lost."
-      confirmLabel="Leave"
-      cancelLabel="Stay"
-      onConfirm={guard.leave}
-    />
-  );
 }
 
 /** One form for a new package and for changing `item`, a ManagedPackage. */
@@ -89,7 +75,7 @@ export function PackageForm({ item, categories, listPath }) {
         </Button>
         <FieldError message={errors.root?.message} />
       </div>
-      <LeaveDialog guard={guard} />
+      <LeaveDialog guard={guard} description="Your changes to this package will be lost." />
     </form>
   );
 }
