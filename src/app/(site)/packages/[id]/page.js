@@ -1,8 +1,10 @@
 import { cache, Suspense } from "react";
 import { notFound } from "next/navigation";
+import { BookingPanel } from "@/components/package-details/BookingPanel";
 import { BusinessCard } from "@/components/package-details/BusinessCard";
 import { Gallery } from "@/components/package-details/Gallery";
 import { PackageSummary } from "@/components/package-details/PackageSummary";
+import { readPlan } from "@/components/packages/packageQuery";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { MenuList } from "@/components/shared/MenuList";
 import { Skeleton } from "@/components/shared/Skeletons";
@@ -43,7 +45,7 @@ function TextSection({ title, children }) {
   );
 }
 
-async function Details({ params }) {
+async function Details({ params, searchParams }) {
   const { data: item, error } = await getPackage((await params).id);
   if (error && NOT_FOUND_STATUSES.includes(error.status)) notFound();
   if (error) return <ErrorState title="We could not load this package" error={error} />;
@@ -53,6 +55,7 @@ async function Details({ params }) {
       <Gallery images={item.images} name={item.name} />
       <div className="grid content-start gap-5 lg:sticky lg:top-24 lg:row-span-2 lg:self-start">
         <PackageSummary item={item} />
+        <BookingPanel item={item} plan={readPlan(await searchParams)} />
       </div>
       <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-10">
         <TextSection title="About this package">{item.description}</TextSection>
@@ -67,11 +70,12 @@ async function Details({ params }) {
   );
 }
 
-export default function PackageDetailsPage({ params }) {
+export default function PackageDetailsPage({ params, searchParams }) {
   return (
-    <div className="page-x py-6 lg:py-10">
+    // Extra space on phones, so the booking bar never covers the end of the page.
+    <div className="page-x pt-6 pb-28 md:pb-6 lg:py-10">
       <Suspense fallback={<Loading />}>
-        <Details params={params} />
+        <Details params={params} searchParams={searchParams} />
       </Suspense>
     </div>
   );
