@@ -103,7 +103,7 @@
     padding-right: env(safe-area-inset-right);
   }
   html {
-    @apply font-sans;
+    @apply font-sans motion-safe:scroll-smooth;
   }
   h1,
   h2,
