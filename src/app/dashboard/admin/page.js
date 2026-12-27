@@ -1,6 +1,6 @@
-import { NoticePage } from "@/components/auth/NoticePage";
+import { redirect } from "next/navigation";
 
-// Placeholder, so the guard has a page to protect. C12 builds the real one.
+// Until C12.1 builds the overview, the dashboard opens its only page.
 export default function AdminDashboardPage() {
-  return <NoticePage title="Admin dashboard">This page is not ready yet.</NoticePage>;
+  redirect("/dashboard/admin/managers");
 }

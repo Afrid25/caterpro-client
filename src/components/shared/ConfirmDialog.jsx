@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { FieldError } from "./FormField";
 
 /**
- * Asks before an action that cannot be undone. `onConfirm` may be async: the dialog stays open
+ * Asks before an important action. `onConfirm` may be async: the dialog stays open
  * until it finishes, and shows the message if it fails.
  */
 export function ConfirmDialog({
@@ -16,6 +16,7 @@ export function ConfirmDialog({
   description,
   confirmLabel,
   cancelLabel = "Cancel",
+  confirmVariant = "destructive",
   onConfirm,
   children,
 }) {
@@ -65,7 +66,7 @@ export function ConfirmDialog({
             <AlertDialog.Close ref={cancelRef} disabled={isBusy} render={<Button variant="outline" />}>
               {cancelLabel}
             </AlertDialog.Close>
-            <Button variant="destructive" isLoading={isBusy} onClick={handleConfirm}>
+            <Button variant={confirmVariant} isLoading={isBusy} onClick={handleConfirm}>
               {confirmLabel}
             </Button>
           </div>

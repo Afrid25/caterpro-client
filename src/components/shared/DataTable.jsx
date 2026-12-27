@@ -9,7 +9,8 @@ import { cn } from "cn";
  */
 export function DataTable({ caption, columns, rows, getRowId = (row) => row.id }) {
   return (
-    <div className="md:overflow-x-auto md:rounded-xl md:border">
+    // `relative` keeps the hidden labels inside the box, or they make the whole page scroll.
+    <div className="relative md:overflow-x-auto md:rounded-xl md:border">
       <table role="table" className="block w-full text-left md:table md:min-w-max md:border-collapse">
         <caption className="sr-only">{caption}</caption>
         <thead role="rowgroup" className="sr-only md:not-sr-only md:table-header-group md:bg-muted">

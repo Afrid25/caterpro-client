@@ -27,6 +27,8 @@ const BADGES = {
   paid: { label: "Paid", Icon: CircleCheck, style: DONE },
   rejected: { label: "Rejected", Icon: CircleX, style: FAILED },
   failed: { label: "Failed", Icon: CircleX, style: FAILED },
+  active: { label: "Active", Icon: CircleCheck, style: DONE },
+  inactive: { label: "Not active", Icon: Ban, style: CLOSED },
   cancelled: { label: "Cancelled", Icon: Ban, style: CLOSED },
   refunded: { label: "Refunded", Icon: Undo2, style: CLOSED },
 };
@@ -41,7 +43,7 @@ function getPaymentKey({ status, paymentStatus, isAwaitingPayment }) {
 }
 
 /**
- * `status` shows a booking or payment state. `paymentOf` takes a whole booking and shows
+ * `status` shows a booking, payment or partner state. `paymentOf` takes a whole booking and shows
  * its payment state. A rejected or cancelled booking has nothing to pay, so no badge.
  */
 export function StatusBadge({ status, paymentOf, className }) {
