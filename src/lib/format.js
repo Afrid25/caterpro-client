@@ -19,3 +19,14 @@ export function formatDate(value) {
   );
   return `${parts.day} ${parts.month} ${parts.year}`;
 }
+
+const timeFormat = new Intl.DateTimeFormat("en-US", {
+  hour: "numeric",
+  minute: "2-digit",
+  timeZone: "Asia/Dhaka",
+});
+
+/** Gives 14 Jan 2027, 5:30 PM, always in Bangladesh time. */
+export function formatDateTime(value) {
+  return `${formatDate(value)}, ${timeFormat.format(new Date(value))}`;
+}
