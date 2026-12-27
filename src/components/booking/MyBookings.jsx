@@ -11,7 +11,8 @@ import { CUSTOMER_BOOKINGS_PATH } from "./bookingPaths";
 import { CancelBooking } from "./CancelBooking";
 import { customerBookingsList } from "./customerBookings";
 
-function getColumns(onChanged) {
+/** Also used by the overview. `onChanged` must load the bookings again. */
+export function getMyBookingColumns(onChanged) {
   return [
     { key: "package", header: "Package", isCardTitle: true, render: (booking) => <PackageCell booking={booking} /> },
     { key: "date", header: "Date and guests", render: (booking) => <DateCell booking={booking} /> },
@@ -51,7 +52,7 @@ export function MyBookings() {
       }
     >
       {({ rows, tab, refetch }) => (
-        <DataTable caption={`${tab.label} bookings`} columns={getColumns(refetch)} rows={rows} />
+        <DataTable caption={`${tab.label} bookings`} columns={getMyBookingColumns(refetch)} rows={rows} />
       )}
     </TabbedList>
   );

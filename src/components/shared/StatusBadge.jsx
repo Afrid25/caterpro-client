@@ -36,6 +36,10 @@ const BADGES = {
   refunded: { label: "Refunded", Icon: Undo2, style: CLOSED },
 };
 
+export function getStatusLabel(status) {
+  return BADGES[status].label;
+}
+
 const NEVER_PAID = ["rejected", "cancelled"];
 
 /** A stored "pending" payment means two things: due now, or due after the event. */

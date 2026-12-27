@@ -7,8 +7,10 @@ export const navLinks = [
 
 export const partnerLink = { href: "/become-a-partner", label: "Become a Partner" };
 
-/** Home matches only itself. Other links also match their sub-pages. */
+const OVERVIEW_PATTERN = /^\/dashboard\/[a-z]+$/;
+
+/** Home and the overview of a dashboard match only themselves. Other links also match their sub-pages. */
 export function isActivePath(pathname, href) {
-  if (href === "/") return pathname === "/";
+  if (href === "/" || OVERVIEW_PATTERN.test(href)) return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
