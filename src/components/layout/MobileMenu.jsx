@@ -9,6 +9,7 @@ import { cn } from "cn";
 import { SideSheet } from "@/components/shared/SideSheet";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAccount } from "@/hooks/useAccount";
+import { Logo } from "./Logo";
 import { isActivePath, navLinks, partnerLink } from "./navLinks";
 
 function MenuLinks({ onNavigate }) {
@@ -79,7 +80,12 @@ export function MobileMenu() {
     <SideSheet
       isOpen={isOpen}
       onOpenChange={setIsOpen}
-      title="Menu"
+      title={
+        <>
+          <span className="sr-only">Menu</span>
+          <Logo onClick={close} />
+        </>
+      }
       trigger={
         <Dialog.Trigger
           aria-label="Open menu"

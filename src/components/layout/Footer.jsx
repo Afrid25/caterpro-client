@@ -66,8 +66,7 @@ export function Footer() {
     <footer className="bg-foreground text-background">
       <div className="page-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.6fr]">
         <div className="flex flex-col items-start gap-5">
-          {/* The logo is dark green, so it needs a white plate here. */}
-          <Logo className="bg-background px-3 py-2 focus-visible:ring-background" />
+          <Logo isOnDark className="focus-visible:ring-background" />
           <p className="max-w-xs text-background/80">{siteConfig.description}</p>
           <SocialLinks />
         </div>
