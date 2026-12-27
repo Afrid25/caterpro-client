@@ -6,11 +6,11 @@ export function PlateMotif({ Icon, className }) {
     <span
       aria-hidden="true"
       className={cn(
-        "flex aspect-square items-center justify-center rounded-full border bg-background p-[12%] shadow-card",
+        "flex aspect-square items-center justify-center rounded-full border bg-background shadow-card",
         className
       )}
     >
-      <span className="flex size-full items-center justify-center rounded-full border bg-muted text-muted-foreground">
+      <span className="flex size-[76%] items-center justify-center rounded-full border bg-muted text-muted-foreground">
         {Icon && <Icon className="size-2/5" strokeWidth={1.5} />}
       </span>
     </span>
