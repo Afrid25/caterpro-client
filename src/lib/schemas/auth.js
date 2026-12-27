@@ -18,7 +18,7 @@ const passwordSchema = z
   .max(MAX_PASSWORD_LENGTH, "Use at most 128 characters.")
   .refine((value) => PASSWORD_RULES.every(({ test }) => test(value)), "The password does not meet all the rules.");
 
-const emailSchema = z.string().trim().pipe(z.email("Enter a valid email address."));
+export const emailSchema = z.string().trim().pipe(z.email("Enter a valid email address."));
 
 export const phoneSchema = z
   .string("Enter your phone number.")

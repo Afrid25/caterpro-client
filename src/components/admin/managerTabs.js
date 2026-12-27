@@ -16,7 +16,7 @@ export const managersList = createTabbedList({
       key: "active",
       label: "Active",
       filter: { status: "approved", isActive: "true" },
-      empty: "There are no active managers yet. Approve an application to add one.",
+      empty: "There are no active managers yet. Approve an application, or add one by email.",
     },
     {
       key: "inactive",
