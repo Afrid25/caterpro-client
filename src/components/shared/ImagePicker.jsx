@@ -1,20 +1,22 @@
 "use client";
 
 import { useRef, useState } from "react";
-import Image from "next/image";
 import { ImagePlus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { IMAGE_TYPES, imageFileSchema } from "@/lib/schemas/image";
 import { FieldError } from "./FormField";
+import { Photo } from "./Photo";
 
 function Preview({ url }) {
   return (
     <div className="relative flex aspect-[4/3] w-32 shrink-0 items-center justify-center overflow-hidden rounded-xl border bg-muted text-muted-foreground">
-      {url ? (
-        <Image src={url} alt="Chosen photo" fill sizes="128px" className="object-cover" />
-      ) : (
-        <ImagePlus aria-hidden="true" className="size-7" />
-      )}
+      <Photo
+        src={url}
+        alt="Chosen photo"
+        sizes="128px"
+        className="object-cover"
+        fallback={<ImagePlus aria-hidden="true" className="size-7" />}
+      />
     </div>
   );
 }

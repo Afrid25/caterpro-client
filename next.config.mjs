@@ -5,8 +5,6 @@ const nextConfig = {
   partialPrefetching: true,
   images: {
     remotePatterns: [
-      // Package, category and profile photos that users upload.
-      { protocol: "https", hostname: "i.ibb.co", pathname: "/**" },
       // Google profile photos.
       { protocol: "https", hostname: "lh3.googleusercontent.com", pathname: "/**" },
     ],

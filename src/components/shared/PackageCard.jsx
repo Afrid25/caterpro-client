@@ -1,27 +1,24 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Users } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { formatTaka } from "@/lib/format";
 import { cn } from "cn";
+import { Photo } from "./Photo";
 import { PlateMotif } from "./PlateMotif";
 
 function CardPhoto({ image, isAvailable, sizes }) {
   return (
     <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-      {image ? (
-        <Image
-          src={image}
-          alt=""
-          fill
-          sizes={sizes}
-          className="object-cover transition-transform duration-300 group-hover:scale-103 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
-      ) : (
-        <span className="flex size-full items-center justify-center">
-          <PlateMotif className="w-2/5" />
-        </span>
-      )}
+      <Photo
+        src={image}
+        sizes={sizes}
+        className="object-cover transition-transform duration-300 group-hover:scale-103 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+        fallback={
+          <span className="flex size-full items-center justify-center">
+            <PlateMotif className="w-2/5" />
+          </span>
+        }
+      />
       {!isAvailable && (
         <span className="absolute top-3 left-3 rounded-full bg-foreground px-3 py-1 text-sm font-medium text-background">
           Not available now
