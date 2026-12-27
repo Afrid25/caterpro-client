@@ -2,11 +2,13 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { InactiveNotice, NoticePage } from "@/components/auth/NoticePage";
+import { InactiveNotice } from "@/components/auth/InactiveNotice";
+import { SwitchAccountButton } from "@/components/auth/SwitchAccountButton";
 import { BookingForm } from "@/components/booking/BookingForm";
 import { getPlanQuery, readPlan } from "@/components/packages/packageQuery";
 import { EmptyState } from "@/components/shared/EmptyState";
 import { ErrorState } from "@/components/shared/ErrorState";
+import { MessagePage } from "@/components/shared/MessagePage";
 import { Skeleton } from "@/components/shared/Skeletons";
 import { buttonVariants } from "@/components/ui/button";
 import { withReturnPath } from "@/lib/returnPath";
@@ -53,10 +55,15 @@ async function BookingRequest({ params, searchParams }) {
   if (!user.isActive) return <InactiveNotice />;
   if (user.role !== "customer") {
     return (
-      <NoticePage title="Only customers can request a booking">
-        You are logged in with {user.role === "admin" ? "an admin" : "a manager"} account. Log in with a customer
-        account to book this package.
-      </NoticePage>
+      <MessagePage
+        title="Only customers can request a booking"
+        actions={<SwitchAccountButton returnTo={`${packagePath}/book?${getPlanQuery(plan)}`} />}
+      >
+        <p>
+          You are logged in with {user.role === "admin" ? "an admin" : "a manager"} account. Log in with a customer
+          account to book this package.
+        </p>
+      </MessagePage>
     );
   }
 

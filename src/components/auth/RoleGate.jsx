@@ -2,7 +2,8 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { withReturnPath } from "@/lib/returnPath";
 import { getCurrentUser } from "@/lib/session";
-import { InactiveNotice } from "./NoticePage";
+import { InactiveNotice } from "./InactiveNotice";
+import { WrongRoleRedirect } from "./WrongRoleRedirect";
 
 function GateSkeleton() {
   return (
@@ -18,7 +19,13 @@ async function CheckedContent({ role, children }) {
 
   if (!user) redirect(withReturnPath("/login", `/dashboard/${role}`));
   if (!user.isActive) return <InactiveNotice />;
-  if (user.role !== role) redirect("/unauthorized");
+  if (user.role !== role) {
+    return (
+      <WrongRoleRedirect>
+        <GateSkeleton />
+      </WrongRoleRedirect>
+    );
+  }
 
   return children;
 }
