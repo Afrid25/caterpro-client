@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { CalendarCheck, CircleUserRound, House, UtensilsCrossed } from "lucide-react";
 import { cn } from "cn";
+import { useAccount } from "@/hooks/useAccount";
 import { isActivePath } from "./navLinks";
 
 /** A visitor signs in before Bookings and Account. */
@@ -23,7 +24,8 @@ function getTabs(user) {
 }
 
 /** App-like tab bar for phones. */
-export function BottomTabs({ user = null }) {
+export function BottomTabs() {
+  const { user } = useAccount();
   const pathname = usePathname();
 
   return (

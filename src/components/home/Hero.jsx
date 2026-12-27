@@ -4,6 +4,7 @@ import { buttonVariants } from "@/components/ui/button";
 import { PlatePhoto } from "@/components/shared/PlatePhoto";
 import heroPlate from "../../../public/images/hero-plate.jpg";
 import { EventBar } from "./EventBar";
+import { HideFromPartners } from "./HideFromPartners";
 
 const actionStyles = "h-12 px-5 lg:h-12 lg:text-base lg:pointer-fine:h-12";
 
@@ -24,12 +25,14 @@ function HeroText() {
         <Link href="/packages" className={cn(buttonVariants(), actionStyles)}>
           Explore Catering Services
         </Link>
-        <Link
-          href="/become-a-partner"
-          className={cn(buttonVariants({ variant: "outline" }), actionStyles)}
-        >
-          Become a Catering Partner
-        </Link>
+        <HideFromPartners>
+          <Link
+            href="/become-a-partner"
+            className={cn(buttonVariants({ variant: "outline" }), actionStyles)}
+          >
+            Become a Catering Partner
+          </Link>
+        </HideFromPartners>
       </div>
     </div>
   );

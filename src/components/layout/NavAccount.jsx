@@ -1,9 +1,14 @@
+"use client";
+
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
+import { useAccount } from "@/hooks/useAccount";
 import { UserMenu } from "./UserMenu";
 
 /** Right side of the navbar: skeleton, profile menu, or Login and Register. */
-export function NavAccount({ user = null, isLoading = false, onLogout }) {
+export function NavAccount() {
+  const { user, isLoading, logout } = useAccount();
+
   if (isLoading) {
     return (
       <span role="status" className="flex size-11 items-center justify-center">
@@ -13,7 +18,7 @@ export function NavAccount({ user = null, isLoading = false, onLogout }) {
     );
   }
 
-  if (user) return <UserMenu user={user} onLogout={onLogout} />;
+  if (user) return <UserMenu user={user} onLogout={logout} />;
 
   return (
     <div className="flex items-center gap-2">

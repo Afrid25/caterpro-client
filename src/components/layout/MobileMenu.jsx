@@ -7,6 +7,7 @@ import { Dialog } from "@base-ui/react/dialog";
 import { Menu, X } from "lucide-react";
 import { cn } from "cn";
 import { Button, buttonVariants } from "@/components/ui/button";
+import { useAccount } from "@/hooks/useAccount";
 import { isActivePath, navLinks, partnerLink } from "./navLinks";
 
 function MenuLinks({ onNavigate }) {
@@ -63,13 +64,14 @@ function MenuAccount({ user, onNavigate, onLogout }) {
 }
 
 /** Menu button and side sheet for phones and tablets. */
-export function MobileMenu({ user = null, onLogout }) {
+export function MobileMenu() {
+  const { user, logout } = useAccount();
   const [isOpen, setIsOpen] = useState(false);
   const close = () => setIsOpen(false);
 
   function handleLogout() {
     close();
-    onLogout?.();
+    logout();
   }
 
   return (

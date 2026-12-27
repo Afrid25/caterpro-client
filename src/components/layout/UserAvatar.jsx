@@ -10,7 +10,7 @@ export function UserAvatar({ user }) {
   return (
     <Avatar.Root className="inline-flex size-10 items-center justify-center overflow-hidden rounded-full border bg-muted text-sm font-semibold select-none">
       {user.image && (
-        <Avatar.Image src={user.image} alt="" className="size-full object-cover" />
+        <Avatar.Image src={user.image} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
       )}
       <Avatar.Fallback>{getInitials(user.name)}</Avatar.Fallback>
     </Avatar.Root>

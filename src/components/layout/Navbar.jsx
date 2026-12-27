@@ -11,7 +11,6 @@ export function Navbar() {
         <nav aria-label="Main" className="hidden lg:block">
           <NavLinks />
         </nav>
-        {/* Visitor version. C08.1 passes the session user to both. */}
         <div className="flex items-center gap-2">
           <div className="hidden md:block">
             <NavAccount />
