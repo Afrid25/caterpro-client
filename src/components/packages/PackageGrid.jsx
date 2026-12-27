@@ -51,9 +51,9 @@ export function PackageGrid({ packages, total, view, hasFilters }) {
   return (
     <div className="@container">
       <ul aria-label="Packages" className={GRID}>
-        {packages.map((item) => (
+        {packages.map((item, index) => (
           <li key={item.id}>
-            <PackageCard item={item} sizes={CARD_SIZES} query={planQuery} />
+            <PackageCard item={item} sizes={CARD_SIZES} query={planQuery} isFirst={index === 0} />
           </li>
         ))}
       </ul>

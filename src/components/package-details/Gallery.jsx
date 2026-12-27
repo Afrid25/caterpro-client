@@ -23,6 +23,7 @@ export function Gallery({ images, name }) {
           alt={`${name}, photo ${current + 1} of ${images.length}`}
           sizes="(min-width: 1024px) 760px, 100vw"
           loading="eager"
+          fetchPriority="high"
           className="object-cover"
           fallback={FALLBACK}
         />
@@ -41,7 +42,7 @@ export function Gallery({ images, name }) {
                   index === current && "ring-2 ring-primary ring-offset-2"
                 )}
               >
-                <Photo src={url} sizes="150px" className="object-cover" fallback={FALLBACK} />
+                <Photo src={url} sizes="(min-width: 1024px) 150px, 18vw" className="object-cover" fallback={FALLBACK} />
               </button>
             </li>
           ))}

@@ -40,6 +40,8 @@ export default function RootLayout({ children }) {
       className={`${figtree.variable} ${bricolage.variable} ${hindSiliguri.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Package photos come from here. React moves this into the head. */}
+        <link rel="preconnect" href="https://res.cloudinary.com" />
         <WishlistProvider>
           <AssistantProvider>{children}</AssistantProvider>
         </WishlistProvider>
