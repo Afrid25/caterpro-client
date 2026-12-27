@@ -1,6 +1,12 @@
 /** The API accepts only these values for `eventType`. */
 export const EVENT_TYPES = ["Wedding", "Corporate", "Birthday", "Outdoor", "Family", "Other"];
 
+/** The event types that are also a package category. The slug of a category never changes. */
+export const EVENT_CATEGORIES = EVENT_TYPES.filter((type) => type !== "Other").map((label) => ({
+  label,
+  slug: label.toLowerCase(),
+}));
+
 export const MAX_GUESTS = 10000;
 export const MAX_SEARCH_LENGTH = 60;
 export const MAX_PRICE = 100000;

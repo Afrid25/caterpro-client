@@ -4,13 +4,13 @@ import { useSyncExternalStore } from "react";
 import Form from "next/form";
 import { Button } from "@/components/ui/button";
 import { FormField } from "@/components/shared/FormField";
-import { EVENT_TYPES, MAX_GUESTS } from "@/lib/constants";
+import { EVENT_CATEGORIES, MAX_GUESTS } from "@/lib/constants";
 
 const subscribe = () => () => {};
 const getToday = () => new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Dhaka" });
 const getNoDate = () => undefined;
 
-/** Opens /packages with the event details in the address. Works without JavaScript too. */
+/** Opens /packages with the category chosen and the event details in the address. Works without JavaScript too. */
 export function EventBar() {
   // Only the browser knows today's date: the page itself is built ahead of time.
   const today = useSyncExternalStore(subscribe, getToday, getNoDate);
@@ -24,14 +24,16 @@ export function EventBar() {
       <FormField
         as="select"
         id="event-type"
-        name="eventType"
+        name="category"
         label="Event type"
         defaultValue=""
         className="col-span-2 text-sm md:col-span-1 [&_select]:text-foreground"
       >
         <option value="">Any event</option>
-        {EVENT_TYPES.map((type) => (
-          <option key={type}>{type}</option>
+        {EVENT_CATEGORIES.map(({ slug, label }) => (
+          <option key={slug} value={slug}>
+            {label}
+          </option>
         ))}
       </FormField>
       <FormField
