@@ -21,8 +21,21 @@ const checkSignUp = createAuthMiddleware(async (ctx) => {
   }
 });
 
+/**
+ * Only the origin. It becomes the issuer and audience of every token, and Express
+ * compares them exactly, so a slash at the end must not get in.
+ */
+function readSiteOrigin() {
+  const url = process.env.BETTER_AUTH_URL?.trim() ?? "";
+  if (!/^https?:\/\//.test(url) || !URL.canParse(url)) {
+    throw new Error("BETTER_AUTH_URL is missing or is not a full address that starts with http:// or https://");
+  }
+  return new URL(url).origin;
+}
+
 export const auth = betterAuth({
-  baseURL: process.env.BETTER_AUTH_URL,
+  // An https address also makes BetterAuth mark its cookies as Secure.
+  baseURL: readSiteOrigin(),
   secret: process.env.BETTER_AUTH_SECRET,
   database: mongodbAdapter(mongoClient.db(), { client: mongoClient }),
   emailAndPassword: { enabled: true, minPasswordLength: 8 },
