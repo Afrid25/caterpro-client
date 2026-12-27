@@ -2,6 +2,7 @@
 
 import { BookingDetails } from "@/components/booking/BookingDetails";
 import { BookingScreen } from "@/components/booking/BookingScreen";
+import { NextStepButton } from "./NextStepButton";
 import { RequestActions } from "./RequestActions";
 import { REQUESTS_PATH } from "./requestsList";
 import { SameDateNotice } from "./SameDateNotice";
@@ -29,6 +30,7 @@ export function ManagerBooking() {
             {status === "pending" && (
               <RequestActions booking={booking} isDisabled={isLoading} onChanged={refetch} />
             )}
+            <NextStepButton booking={booking} isDisabled={isLoading} onChanged={refetch} />
           </BookingDetails>
         );
       }}
