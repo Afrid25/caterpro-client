@@ -35,7 +35,8 @@ export function getApiUrl(path) {
     console.error("NEXT_PUBLIC_API_URL is missing. API calls cannot be made.");
     throw createServiceError();
   }
-  return `${baseUrl}${path}`;
+  // `path` starts with a slash, so one at the end of the address is dropped.
+  return `${baseUrl.trim().replace(/\/+$/, "")}${path}`;
 }
 
 /** Turns an Express answer into `{ data, meta }`, or throws an ApiError. */
