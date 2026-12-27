@@ -10,6 +10,7 @@ const ROLE_LINKS = {
     { href: "/dashboard/manager/bookings", label: "Requests", Icon: Inbox },
     { href: "/dashboard/manager/events", label: "Events", Icon: CalendarDays },
     { href: "/dashboard/manager/packages", label: "Packages", Icon: UtensilsCrossed },
+    { href: "/dashboard/manager/payments", label: "Payments", Icon: ReceiptText },
     { href: "/dashboard/manager/profile", label: "Profile", Icon: UserRound },
   ],
   admin: [
