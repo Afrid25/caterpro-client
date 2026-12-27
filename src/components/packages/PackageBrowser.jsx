@@ -6,7 +6,8 @@ import { cn } from "cn";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { Pagination } from "@/components/shared/Pagination";
 import { ActiveFilters, getActiveFilters } from "./ActiveFilters";
-import { PackageFilters } from "./PackageFilters";
+import { FilterPanel } from "./FilterPanel";
+import { FilterSheet } from "./FilterSheet";
 import { PackageGrid } from "./PackageGrid";
 import { getPackagesHref } from "./packageQuery";
 import { SearchBox } from "./SearchBox";
@@ -48,16 +49,20 @@ export function PackageBrowser({ view, result, categories }) {
     startTransition(() => (replace ? router.replace : router.push)(href, { scroll: false }));
   }
 
+  const filterProps = { view, categories, onChange: changeView, activeCount: filters.length };
+
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
-      <aside aria-label="Filters">
-        <PackageFilters idPrefix="panel" view={view} categories={categories} onChange={changeView} />
-      </aside>
+      <FilterPanel {...filterProps} />
       <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-5">
         <div className="flex flex-col gap-3 sm:flex-row">
           {/* Replace, so Back does not go letter by letter. */}
           <SearchBox value={view.search} onSearch={(search) => changeView({ search }, { replace: true })} />
           <SortSelect value={view.sort} onChange={(sort) => changeView({ sort })} />
+        </div>
+        {/* Sticks below the page header, which is 4rem high. */}
+        <div className="sticky top-16 z-10 -mx-4 bg-background px-4 py-2 md:hidden">
+          <FilterSheet {...filterProps} />
         </div>
         <div
           aria-busy={isPending}
