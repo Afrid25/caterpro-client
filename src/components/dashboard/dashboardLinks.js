@@ -30,6 +30,7 @@ const ROLE_LINKS = {
     { href: "/dashboard/manager/profile", label: "Profile", Icon: UserRound },
   ],
   admin: [
+    { href: "/dashboard/admin", label: "Overview", Icon: LayoutDashboard },
     { href: "/dashboard/admin/managers", label: "Managers", Icon: Store },
     { href: "/dashboard/admin/transactions", label: "Transactions", Icon: ReceiptText },
   ],

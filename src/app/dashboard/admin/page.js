@@ -1,6 +1,16 @@
-import { redirect } from "next/navigation";
+import { Suspense } from "react";
+import { AdminOverview } from "@/components/dashboard/AdminOverview";
+import { StatsSkeleton } from "@/components/dashboard/StatsScreen";
 
-// Until C12.1 builds the overview, the dashboard opens its only page.
+export const metadata = { title: "Platform overview | CaterPro" };
+
 export default function AdminDashboardPage() {
-  redirect("/dashboard/admin/managers");
+  return (
+    <div className="p-4 md:p-6 lg:p-8">
+      <h1 className="sr-only">Platform overview</h1>
+      <Suspense fallback={<StatsSkeleton />}>
+        <AdminOverview />
+      </Suspense>
+    </div>
+  );
 }
