@@ -6,6 +6,7 @@ import {
   LayoutDashboard,
   ReceiptText,
   Store,
+  Tags,
   UserRound,
   Users,
   UtensilsCrossed,
@@ -35,6 +36,7 @@ const ROLE_LINKS = {
     { href: "/dashboard/admin/managers", label: "Managers", Icon: Store },
     { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
     { href: "/dashboard/admin/packages", label: "Packages", Icon: UtensilsCrossed },
+    { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags },
     { href: "/dashboard/admin/transactions", label: "Transactions", Icon: ReceiptText },
   ],
 };
