@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { siteConfig } from "@/config/site";
 
 // lucide has no brand icons, so the logos are drawn here.
@@ -19,8 +20,9 @@ const socials = [
   },
 ];
 
-const iconClass =
-  "flex size-11 items-center justify-center rounded-full border border-background/30";
+const LIGHT_STYLES = "border-input hover:bg-foreground hover:text-background focus-visible:ring-ring/50";
+const DARK_STYLES =
+  "border-background/30 hover:bg-background hover:text-foreground focus-visible:ring-background";
 
 function SocialIcon({ path }) {
   return (
@@ -36,9 +38,9 @@ function SocialIcon({ path }) {
   );
 }
 
-/** Shows only the links that have a real address in the config. */
-export function SocialLinks() {
-  const links = socials.filter(({ key }) => siteConfig.social[key]);
+/** Shows only the links that are filled in. `settings` comes from `getSiteSettings`. */
+export function SocialLinks({ settings, isOnDark = false }) {
+  const links = socials.filter(({ key }) => settings[key]);
   if (links.length === 0) return null;
 
   return (
@@ -46,11 +48,14 @@ export function SocialLinks() {
       {links.map(({ key, label, path }) => (
         <li key={key}>
           <a
-            href={siteConfig.social[key]}
+            href={settings[key]}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${siteConfig.name} on ${label}`}
-            className={`${iconClass} outline-none transition-colors duration-200 hover:bg-background hover:text-foreground focus-visible:ring-3 focus-visible:ring-background`}
+            className={cn(
+              "flex size-11 items-center justify-center rounded-full border outline-none transition-colors duration-200 focus-visible:ring-3",
+              isOnDark ? DARK_STYLES : LIGHT_STYLES,
+            )}
           >
             <SocialIcon path={path} />
           </a>

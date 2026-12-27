@@ -16,6 +16,4 @@ export const siteConfig = {
     aboutIntro:
       "CaterPro is a place to find and book catering in Bangladesh. Caterers publish complete packages with a fixed price per person. You choose one, send a request for your date, and follow it until the event is over.",
   },
-  contact: { phone: "", email: "", address: "Chattogram, Bangladesh" },
-  social: { facebook: "", instagram: "", x: "" },
 };

@@ -1,7 +1,9 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/siteSettings";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
 import { SocialLinks } from "./SocialLinks";
@@ -42,18 +44,32 @@ function QuickLinks() {
   );
 }
 
-function ContactDetails() {
+async function SiteText() {
+  const settings = await getSiteSettings();
+  return (
+    <>
+      {settings.footerText && <p className="max-w-xs break-words text-background/80">{settings.footerText}</p>}
+      <SocialLinks settings={settings} isOnDark />
+    </>
+  );
+}
+
+async function ContactDetails() {
+  const settings = await getSiteSettings();
+  const rows = contactRows.filter(({ key }) => settings[key]);
+  if (rows.length === 0) return null;
+
   return (
     <section aria-labelledby="footer-contact">
       <h2 id="footer-contact" className="mb-2 text-lg font-semibold">
         Contact
       </h2>
       <ul className="text-background/80">
-        {contactRows.filter(({ key }) => siteConfig.contact[key]).map(({ key, label, Icon }) => (
+        {rows.map(({ key, label, Icon }) => (
           <li key={key} className="flex min-h-11 items-center gap-3">
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             <span className="sr-only">{label}:</span>
-            <span className="min-w-0 break-words">{siteConfig.contact[key]}</span>
+            <span className="min-w-0 break-words">{settings[key]}</span>
           </li>
         ))}
       </ul>
@@ -67,12 +83,15 @@ export function Footer() {
       <div className="page-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.6fr]">
         <div className="flex flex-col items-start gap-5">
           <Logo isOnDark className="focus-visible:ring-background" />
-          <p className="max-w-xs text-background/80">{siteConfig.description}</p>
-          <SocialLinks />
+          <Suspense>
+            <SiteText />
+          </Suspense>
         </div>
         <QuickLinks />
-        <ContactDetails />
-        <section aria-labelledby="footer-newsletter">
+        <Suspense>
+          <ContactDetails />
+        </Suspense>
+        <section aria-labelledby="footer-newsletter" className="lg:col-start-4">
           <h2 id="footer-newsletter" className="mb-2 text-lg font-semibold">
             Newsletter
           </h2>

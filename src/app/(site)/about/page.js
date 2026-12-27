@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { OpenAssistantButton } from "@/components/assistant/OpenAssistantButton";
 import { HowItWorks } from "@/components/home/HowItWorks";
 import { partnerLink } from "@/components/layout/navLinks";
 import { buttonVariants } from "@/components/ui/button";
+import { getSiteSettings } from "@/lib/siteSettings";
 import chefPlating from "../../../../public/images/chef-plating.jpg";
 
 export const metadata = {
@@ -59,16 +61,21 @@ function PointList({ id, title, points }) {
   );
 }
 
+async function Intro() {
+  const { aboutIntro } = await getSiteSettings();
+  if (!aboutIntro) return null;
+  return <p className="mt-4 max-w-lg text-lg break-words whitespace-pre-line text-muted-foreground">{aboutIntro}</p>;
+}
+
 export default function AboutPage() {
   return (
     <>
       <section className="page-x grid gap-8 py-10 md:grid-cols-2 md:items-center md:py-14 lg:gap-16">
         <div>
           <h1 className="text-4xl font-bold tracking-tight lg:text-5xl">About CaterPro</h1>
-          <p className="mt-4 max-w-lg text-lg text-muted-foreground">
-            CaterPro is a place to find and book catering in Bangladesh. Caterers publish complete packages with a fixed
-            price per person. You choose one, send a request for your date, and follow it until the event is over.
-          </p>
+          <Suspense fallback={<div className="mt-4 h-40 max-w-lg" />}>
+            <Intro />
+          </Suspense>
           <Link href="/packages" className={buttonVariants({ className: "mt-6" })}>
             See all packages
           </Link>

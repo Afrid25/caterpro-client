@@ -1,9 +1,12 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { OpenAssistantButton } from "@/components/assistant/OpenAssistantButton";
+import { SocialLinks } from "@/components/layout/SocialLinks";
 import { partnerLink } from "@/components/layout/navLinks";
+import { RowsSkeleton } from "@/components/shared/Skeletons";
 import { buttonVariants } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
+import { getSiteSettings } from "@/lib/siteSettings";
 
 export const metadata = {
   title: "Contact | CaterPro",
@@ -39,32 +42,36 @@ const QUESTIONS = [
   },
 ];
 
-/** Only what the site config really has. */
-function ContactDetails() {
+/** Only the fields that are filled in. */
+async function ContactDetails() {
+  const settings = await getSiteSettings();
   return (
-    <ul className="grid gap-4">
-      {DETAILS.filter(({ key }) => siteConfig.contact[key]).map(({ key, label, Icon, getHref }) => {
-        const value = siteConfig.contact[key];
-        return (
-          <li key={key} className="flex items-start gap-3">
-            <Icon aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
-            <div className="min-w-0">
-              <p className="text-sm text-muted-foreground">{label}</p>
-              {getHref ? (
-                <a
-                  href={getHref(value)}
-                  className="inline-flex min-h-11 items-center rounded-sm font-medium break-words underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
-                >
-                  {value}
-                </a>
-              ) : (
-                <p className="font-medium break-words">{value}</p>
-              )}
-            </div>
-          </li>
-        );
-      })}
-    </ul>
+    <div className="grid gap-6">
+      <ul className="grid gap-4 empty:hidden">
+        {DETAILS.filter(({ key }) => settings[key]).map(({ key, label, Icon, getHref }) => {
+          const value = settings[key];
+          return (
+            <li key={key} className="flex items-start gap-3">
+              <Icon aria-hidden="true" className="mt-1 size-5 shrink-0 text-primary" />
+              <div className="min-w-0">
+                <p className="text-sm text-muted-foreground">{label}</p>
+                {getHref ? (
+                  <a
+                    href={getHref(value)}
+                    className="inline-flex min-h-11 items-center rounded-sm font-medium break-words underline underline-offset-4 outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+                  >
+                    {value}
+                  </a>
+                ) : (
+                  <p className="font-medium break-words">{value}</p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <SocialLinks settings={settings} />
+    </div>
   );
 }
 
@@ -76,7 +83,9 @@ export default function ContactPage() {
         <p className="mt-4 mb-6 max-w-lg text-muted-foreground">
           The assistant answers questions about packages, booking and payment at any time.
         </p>
-        <ContactDetails />
+        <Suspense fallback={<RowsSkeleton count={2} />}>
+          <ContactDetails />
+        </Suspense>
         <div className="mt-6 flex flex-wrap gap-3">
           <OpenAssistantButton variant="default" />
           <Link href={partnerLink.href} className={buttonVariants({ variant: "outline" })}>
