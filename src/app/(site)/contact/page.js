@@ -1,12 +1,10 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { OpenAssistantButton } from "@/components/assistant/OpenAssistantButton";
 import { SocialLinks } from "@/components/layout/SocialLinks";
 import { partnerLink } from "@/components/layout/navLinks";
-import { RowsSkeleton } from "@/components/shared/Skeletons";
 import { buttonVariants } from "@/components/ui/button";
-import { getSiteSettings } from "@/lib/siteSettings";
+import { SiteSettings } from "@/components/shared/SiteSettings";
 
 export const metadata = {
   title: "Contact | CaterPro",
@@ -43,8 +41,7 @@ const QUESTIONS = [
 ];
 
 /** Only the fields that are filled in. */
-async function ContactDetails() {
-  const settings = await getSiteSettings();
+function ContactDetails({ settings }) {
   return (
     <div className="grid gap-6">
       <ul className="grid gap-4 empty:hidden">
@@ -83,9 +80,7 @@ export default function ContactPage() {
         <p className="mt-4 mb-6 max-w-lg text-muted-foreground">
           The assistant answers questions about packages, booking and payment at any time.
         </p>
-        <Suspense fallback={<RowsSkeleton count={2} />}>
-          <ContactDetails />
-        </Suspense>
+        <SiteSettings View={ContactDetails} />
         <div className="mt-6 flex flex-wrap gap-3">
           <OpenAssistantButton variant="default" />
           <Link href={partnerLink.href} className={buttonVariants({ variant: "outline" })}>

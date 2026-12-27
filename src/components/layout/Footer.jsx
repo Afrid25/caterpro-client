@@ -1,9 +1,8 @@
-import { Suspense } from "react";
 import Link from "next/link";
 import { cacheLife } from "next/cache";
 import { Mail, MapPin, Phone } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { getSiteSettings } from "@/lib/siteSettings";
+import { SiteSettings } from "@/components/shared/SiteSettings";
 import { Logo } from "./Logo";
 import { NewsletterForm } from "./NewsletterForm";
 import { SocialLinks } from "./SocialLinks";
@@ -44,8 +43,7 @@ function QuickLinks() {
   );
 }
 
-async function SiteText() {
-  const settings = await getSiteSettings();
+function SiteText({ settings }) {
   return (
     <>
       {settings.footerText && <p className="max-w-xs break-words text-background/80">{settings.footerText}</p>}
@@ -54,8 +52,7 @@ async function SiteText() {
   );
 }
 
-async function ContactDetails() {
-  const settings = await getSiteSettings();
+function ContactDetails({ settings }) {
   const rows = contactRows.filter(({ key }) => settings[key]);
   if (rows.length === 0) return null;
 
@@ -83,14 +80,10 @@ export function Footer() {
       <div className="page-x grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1.6fr]">
         <div className="flex flex-col items-start gap-5">
           <Logo isOnDark className="focus-visible:ring-background" />
-          <Suspense>
-            <SiteText />
-          </Suspense>
+          <SiteSettings View={SiteText} />
         </div>
         <QuickLinks />
-        <Suspense>
-          <ContactDetails />
-        </Suspense>
+        <SiteSettings View={ContactDetails} />
         <section aria-labelledby="footer-newsletter" className="lg:col-start-4">
           <h2 id="footer-newsletter" className="mb-2 text-lg font-semibold">
             Newsletter

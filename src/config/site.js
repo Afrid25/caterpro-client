@@ -3,14 +3,14 @@ export const siteConfig = {
   description:
     "Choose a fixed-price catering package, request it for your event, and pay online after it.",
   // Admins change these in the dashboard. The values here fill the first record, and the site shows
-  // them when the API does not answer. An empty value is hidden.
+  // them until the API answers. An empty value is hidden.
   settings: {
-    phone: "",
-    email: "",
+    phone: "01849667752",
+    email: "25afridfoisal00@gmail.com",
     address: "Chattogram, Bangladesh",
-    facebook: "",
-    instagram: "",
-    x: "",
+    facebook: "https://www.facebook.com/Afrid09",
+    instagram: "https://www.instagram.com/a.f.opu1",
+    x: "https://x.com/AfridOpu",
     footerText:
       "Choose a fixed-price catering package, request it for your event, and pay online after it.",
     aboutIntro:
