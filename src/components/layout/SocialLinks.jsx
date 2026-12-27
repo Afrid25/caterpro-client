@@ -36,37 +36,26 @@ function SocialIcon({ path }) {
   );
 }
 
-/** Without a real address in the config, the logo is shown but is not a link. */
+/** Shows only the links that have a real address in the config. */
 export function SocialLinks() {
+  const links = socials.filter(({ key }) => siteConfig.social[key]);
+  if (links.length === 0) return null;
+
   return (
     <ul className="flex gap-3">
-      {socials.map(({ key, label, path }) => {
-        const href = siteConfig.social[key];
-        return (
-          <li key={key}>
-            {href ? (
-              <a
-                href={href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${siteConfig.name} on ${label}`}
-                className={`${iconClass} outline-none transition-colors duration-200 hover:bg-background hover:text-foreground focus-visible:ring-3 focus-visible:ring-background`}
-              >
-                <SocialIcon path={path} />
-              </a>
-            ) : (
-              <span
-                role="img"
-                aria-label={`${label}, link not added yet`}
-                title={`${label}: link not added yet`}
-                className={iconClass}
-              >
-                <SocialIcon path={path} />
-              </span>
-            )}
-          </li>
-        );
-      })}
+      {links.map(({ key, label, path }) => (
+        <li key={key}>
+          <a
+            href={siteConfig.social[key]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${siteConfig.name} on ${label}`}
+            className={`${iconClass} outline-none transition-colors duration-200 hover:bg-background hover:text-foreground focus-visible:ring-3 focus-visible:ring-background`}
+          >
+            <SocialIcon path={path} />
+          </a>
+        </li>
+      ))}
     </ul>
   );
 }

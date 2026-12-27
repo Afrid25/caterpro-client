@@ -49,7 +49,7 @@ function ContactDetails() {
         Contact
       </h2>
       <ul className="text-background/80">
-        {contactRows.map(({ key, label, Icon }) => (
+        {contactRows.filter(({ key }) => siteConfig.contact[key]).map(({ key, label, Icon }) => (
           <li key={key} className="flex min-h-11 items-center gap-3">
             <Icon aria-hidden="true" className="size-4 shrink-0" />
             <span className="sr-only">{label}:</span>

@@ -1,12 +1,12 @@
-// Replace the [ADD ...] texts and the empty links with real details before going live.
+// An empty contact line or link is hidden on the site. Fill it in to show it.
 export const siteConfig = {
   name: "CaterPro",
   description:
     "Choose a fixed-price catering package, request it for your event, and pay online after it.",
   contact: {
-    phone: "[ADD PHONE]",
-    email: "[ADD EMAIL]",
-    address: "[ADD ADDRESS]",
+    phone: "",
+    email: "",
+    address: "Chattogram, Bangladesh",
   },
   social: {
     facebook: "",
