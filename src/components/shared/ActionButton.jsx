@@ -7,20 +7,18 @@ import { apiFetch } from "@/lib/api";
 import { ConfirmDialog } from "./ConfirmDialog";
 import { FormField } from "./FormField";
 
-const MIN_REASON_LENGTH = 5;
-const MAX_REASON_LENGTH = 300;
+/** The text box of a rejection. */
+export const REASON_INPUT = { name: "reason", label: "Reason", minLength: 5, maxLength: 300 };
 
-function readReason(text) {
-  const reason = text.trim();
-  if (reason.length < MIN_REASON_LENGTH) {
-    throw new Error(`Write a reason of at least ${MIN_REASON_LENGTH} characters.`);
-  }
-  return reason;
+function readText(text, { minLength }) {
+  const trimmed = text.trim();
+  if (trimmed.length < minLength) throw new Error(`Write at least ${minLength} characters.`);
+  return trimmed;
 }
 
 /**
- * A button that asks first, then sends a PATCH to `path`. With `needsReason` the dialog has a text box,
- * and the text is sent as `reason`. `children` is extra text in the dialog, such as a warning.
+ * A button that asks first, then sends `body` to `path`. With `textInput` the dialog has a text box:
+ * `{ name, label, minLength, maxLength }`, and the text is sent as `name`. `children` is extra text in the dialog, such as a warning.
  * `onChanged` must load the record again. It also runs when someone else changed it first.
  */
 export function ActionButton({
@@ -30,28 +28,30 @@ export function ActionButton({
   title,
   description,
   path,
+  method = "PATCH",
   body,
   doneMessage,
   variant = "default",
-  needsReason = false,
+  textInput,
   isDisabled = false,
   onChanged,
   className,
   children,
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [reason, setReason] = useState("");
+  const [text, setText] = useState("");
 
   async function handleConfirm() {
-    const sentBody = needsReason ? { reason: readReason(reason) } : body;
+    const sentBody = textInput ? { ...body, [textInput.name]: readText(text, textInput) } : body;
     try {
-      await apiFetch(path, { method: "PATCH", body: sentBody });
+      await apiFetch(path, { method, body: sentBody });
       toast.success(doneMessage);
     } catch (error) {
       // Someone else was faster. Show the current state instead of an old dialog.
       if (error.code !== "STATE_CHANGED") throw error;
       toast.error(error.message);
     }
+    setText("");
     onChanged();
   }
 
@@ -77,14 +77,14 @@ export function ActionButton({
         onConfirm={handleConfirm}
       >
         {children}
-        {needsReason && (
+        {textInput && (
           <FormField
             as="textarea"
-            id={`reason-${id}`}
-            label="Reason"
-            maxLength={MAX_REASON_LENGTH}
-            value={reason}
-            onChange={(event) => setReason(event.target.value)}
+            id={`${textInput.name}-${id}`}
+            label={textInput.label}
+            maxLength={textInput.maxLength}
+            value={text}
+            onChange={(event) => setText(event.target.value)}
           />
         )}
       </ConfirmDialog>

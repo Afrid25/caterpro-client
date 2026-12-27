@@ -1,4 +1,4 @@
-import { ActionButton } from "@/components/shared/ActionButton";
+import { ActionButton, REASON_INPUT } from "@/components/shared/ActionButton";
 
 const ACTIONS = {
   approve: {
@@ -16,7 +16,7 @@ const ACTIONS = {
     description: "The applicant sees your reason and can change the application and send it again.",
     done: (name) => `${name} is rejected.`,
     variant: "destructive",
-    needsReason: true,
+    textInput: REASON_INPUT,
   },
   deactivate: {
     label: "Deactivate",
@@ -48,7 +48,7 @@ function getActionKeys({ status, user }) {
 export function ManagerActions({ manager, onChanged }) {
   const { userId, businessName } = manager;
   return getActionKeys(manager).map((key) => {
-    const { label, path, body, title, description, done, variant, needsReason } = ACTIONS[key];
+    const { label, path, body, title, description, done, variant, textInput } = ACTIONS[key];
     return (
       <ActionButton
         key={key}
@@ -61,7 +61,7 @@ export function ManagerActions({ manager, onChanged }) {
         body={body}
         doneMessage={done(businessName)}
         variant={variant}
-        needsReason={needsReason}
+        textInput={textInput}
         onChanged={onChanged}
       />
     );

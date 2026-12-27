@@ -1,4 +1,4 @@
-import { ActionButton } from "@/components/shared/ActionButton";
+import { ActionButton, REASON_INPUT } from "@/components/shared/ActionButton";
 import { formatDate, formatTaka } from "@/lib/format";
 import { getSameDateText } from "./SameDateNotice";
 
@@ -28,7 +28,7 @@ export function RequestActions({ booking, isDisabled, onChanged }) {
         path={`/bookings/${id}/reject`}
         doneMessage="The request is rejected."
         variant="destructive"
-        needsReason
+        textInput={REASON_INPUT}
       />
     </>
   );

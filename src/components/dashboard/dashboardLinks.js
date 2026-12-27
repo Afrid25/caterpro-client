@@ -37,6 +37,7 @@ const ROLE_LINKS = {
     { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
     { href: "/dashboard/admin/packages", label: "Packages", Icon: UtensilsCrossed },
     { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags },
+    { href: "/dashboard/admin/bookings", label: "Bookings", Icon: CalendarCheck },
     { href: "/dashboard/admin/transactions", label: "Transactions", Icon: ReceiptText },
   ],
 };
