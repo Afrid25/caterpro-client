@@ -11,8 +11,11 @@ export const metadata = {
 
 async function Packages({ searchParams }) {
   const view = readPackageView(await searchParams);
-  const result = await serverGet(getPackagesApiPath(view));
-  return <PackageBrowser view={view} result={result} />;
+  const [result, categories] = await Promise.all([
+    serverGet(getPackagesApiPath(view)),
+    serverGet("/categories"),
+  ]);
+  return <PackageBrowser view={view} result={result} categories={categories.data ?? []} />;
 }
 
 export default function PackagesPage({ searchParams }) {

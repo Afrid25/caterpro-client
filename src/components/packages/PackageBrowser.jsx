@@ -1,25 +1,74 @@
+"use client";
+
+import { useTransition } from "react";
+import { useRouter } from "next/navigation";
+import { cn } from "cn";
 import { ErrorState } from "@/components/shared/ErrorState";
 import { Pagination } from "@/components/shared/Pagination";
+import { ActiveFilters, getActiveFilters } from "./ActiveFilters";
+import { PackageFilters } from "./PackageFilters";
 import { PackageGrid } from "./PackageGrid";
 import { getPackagesHref } from "./packageQuery";
+import { SearchBox } from "./SearchBox";
+import { SortSelect } from "./SortSelect";
 
 function getCountText(total, search) {
   const count = `${total} ${total === 1 ? "package" : "packages"}`;
   return search ? `${count} for "${search}"` : count;
 }
 
-/** `result` is the answer of `GET /packages` for this `view`. */
-export function PackageBrowser({ view, result }) {
+function Results({ view, result, filters }) {
   const { data, meta, error } = result;
   if (error) return <ErrorState title="We could not load the packages" error={error} />;
 
   return (
-    <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
+    <>
       <p role="status" className="font-medium">
         {getCountText(meta.total, view.search)}
       </p>
-      <PackageGrid packages={data} total={meta.total} view={view} hasFilters={false} />
+      <ActiveFilters view={view} filters={filters} />
+      <PackageGrid packages={data} total={meta.total} view={view} hasFilters={filters.length > 0} />
       <Pagination meta={meta} getHref={(page) => getPackagesHref({ ...view, page })} />
+    </>
+  );
+}
+
+/**
+ * The controls and the list. The address is the only state: a control changes the address, and
+ * the server answers with a new `view` and `result`.
+ */
+export function PackageBrowser({ view, result, categories }) {
+  const router = useRouter();
+  const [isPending, startTransition] = useTransition();
+  const filters = getActiveFilters(view, categories);
+
+  /** Any change goes back to page 1, or the visitor could land on an empty page. */
+  function changeView(changes, { replace = false } = {}) {
+    const href = getPackagesHref({ ...view, ...changes, page: 1 });
+    startTransition(() => (replace ? router.replace : router.push)(href, { scroll: false }));
+  }
+
+  return (
+    <div className="grid grid-cols-[minmax(0,1fr)] gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+      <aside aria-label="Filters">
+        <PackageFilters idPrefix="panel" view={view} categories={categories} onChange={changeView} />
+      </aside>
+      <div className="grid grid-cols-[minmax(0,1fr)] content-start gap-5">
+        <div className="flex flex-col gap-3 sm:flex-row">
+          {/* Replace, so Back does not go letter by letter. */}
+          <SearchBox value={view.search} onSearch={(search) => changeView({ search }, { replace: true })} />
+          <SortSelect value={view.sort} onChange={(sort) => changeView({ sort })} />
+        </div>
+        <div
+          aria-busy={isPending}
+          className={cn(
+            "grid grid-cols-[minmax(0,1fr)] gap-5 transition-opacity motion-reduce:transition-none",
+            isPending && "opacity-50"
+          )}
+        >
+          <Results view={view} result={result} filters={filters} />
+        </div>
+      </div>
     </div>
   );
 }
