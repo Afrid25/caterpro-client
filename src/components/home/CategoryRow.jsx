@@ -10,10 +10,9 @@ const GRID = "md:grid-cols-3 md:gap-8 [&>li]:w-[38%] md:[&>li]:w-auto";
 const PLATE_SIZES = "(min-width: 1024px) 220px, (min-width: 768px) 30vw, 38vw";
 const SKELETONS = [1, 2, 3, 4, 5, 6];
 
-/** Most packages first. A category without public packages would open an empty list. */
+/** Most packages first. With equal numbers the order of the API stays, by name. */
 function pickPopular(categories) {
   return categories
-    .filter(({ packageCount }) => packageCount > 0)
     .toSorted((a, b) => b.packageCount - a.packageCount)
     .slice(0, MAX_CATEGORIES);
 }
@@ -34,9 +33,11 @@ function CategoryPlate({ category }) {
       <span className="mt-3 block font-heading text-lg font-semibold break-words group-hover:text-primary">
         {name}
       </span>
-      <span className="block text-sm text-muted-foreground">
-        {packageCount} {packageCount === 1 ? "package" : "packages"}
-      </span>
+      {packageCount > 0 && (
+        <span className="block text-sm text-muted-foreground">
+          {packageCount} {packageCount === 1 ? "package" : "packages"}
+        </span>
+      )}
     </Link>
   );
 }
@@ -74,7 +75,7 @@ function Loading() {
   );
 }
 
-/** Hidden when the call fails or no category has packages. */
+/** Hidden when the call fails or there are no categories. */
 async function Categories() {
   const { data } = await serverGet("/categories");
   const popular = pickPopular(data ?? []);
