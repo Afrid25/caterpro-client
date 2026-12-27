@@ -3,13 +3,8 @@
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { cn } from "cn";
-import { buttonVariants } from "@/components/ui/button";
-import { useApi } from "@/hooks/useApi";
-import { EmptyState } from "./EmptyState";
-import { ErrorState } from "./ErrorState";
-import { Pagination } from "./Pagination";
+import { ListRows } from "./ListRows";
 import { SearchInput } from "./SearchInput";
-import { RowsSkeleton } from "./Skeletons";
 
 function Tabs({ list, view, label }) {
   return (
@@ -34,41 +29,14 @@ function Tabs({ list, view, label }) {
   );
 }
 
-function NoRows({ list, view, total, Icon, emptyAction }) {
+function getEmpty({ list, view, emptyAction }) {
   const { tab, search } = view;
-  // The last row of the last page has just moved to another tab.
-  const isPageGone = total > 0;
-  const message = search ? `Nothing in this list matches "${search}".` : tab.empty;
-
-  return (
-    <EmptyState Icon={Icon} message={isPageGone ? "This page of the list is empty now." : message}>
-      {isPageGone || search ? (
-        <Link
-          href={list.getHref({ tab, search: isPageGone ? search : "" })}
-          className={buttonVariants({ variant: "outline" })}
-        >
-          {isPageGone ? "Go to the first page" : "Clear the search"}
-        </Link>
-      ) : (
-        emptyAction
-      )}
-    </EmptyState>
-  );
-}
-
-function Rows({ list, view, Icon, emptyAction, children }) {
-  const { data, meta, error, isLoading, refetch } = useApi(list.getApiPath(view));
-
-  if (error) return <ErrorState error={error} onRetry={refetch} isRetrying={isLoading} />;
-  if (!data) return <RowsSkeleton />;
-  if (!data.length) return <NoRows list={list} view={view} total={meta.total} Icon={Icon} emptyAction={emptyAction} />;
-
-  return (
-    <>
-      {children({ rows: data, tab: view.tab, refetch })}
-      <Pagination meta={meta} getHref={(page) => list.getHref({ ...view, page })} />
-    </>
-  );
+  if (!search) return { message: tab.empty, action: emptyAction };
+  return {
+    message: `Nothing in this list matches "${search}".`,
+    clearHref: list.getHref({ tab }),
+    clearLabel: "Clear the search",
+  };
 }
 
 /**
@@ -92,9 +60,14 @@ export function TabbedList({ list, label, search, Icon, emptyAction, children })
           className="max-w-md"
         />
       )}
-      <Rows list={list} view={view} Icon={Icon} emptyAction={emptyAction}>
-        {children}
-      </Rows>
+      <ListRows
+        apiPath={list.getApiPath(view)}
+        getHref={(page) => list.getHref({ ...view, page })}
+        empty={getEmpty({ list, view, emptyAction })}
+        Icon={Icon}
+      >
+        {({ rows, refetch }) => children({ rows, tab: view.tab, refetch })}
+      </ListRows>
     </div>
   );
 }

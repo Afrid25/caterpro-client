@@ -7,6 +7,7 @@ import {
   ReceiptText,
   Store,
   UserRound,
+  Users,
   UtensilsCrossed,
 } from "lucide-react";
 
@@ -32,6 +33,7 @@ const ROLE_LINKS = {
   admin: [
     { href: "/dashboard/admin", label: "Overview", Icon: LayoutDashboard },
     { href: "/dashboard/admin/managers", label: "Managers", Icon: Store },
+    { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
     { href: "/dashboard/admin/transactions", label: "Transactions", Icon: ReceiptText },
   ],
 };
