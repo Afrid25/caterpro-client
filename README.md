@@ -1,37 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# CaterPro (client)
 
-## Getting Started
+CaterPro is a catering service management platform. Customers request fixed-price catering packages, managers accept and run the events, and customers pay online after the event. This repository holds the website. The API is in [caterpro-server](https://github.com/Afrid25/caterpro-server).
 
-First, run the development server:
+- **Live site:** https://caterpro-client-theta.vercel.app
+- **Live API:** https://caterpro-server-olive.vercel.app
+
+![Home page](screenshots/home.webp)
+![Package list with filters](screenshots/packages.webp)
+![Package details with the estimated total](screenshots/package-details.webp)
+
+## Key features
+
+**Visitors**
+- Search packages by name, filter by category and price, sort by price, and move through pages.
+- See the full menu, the caterer, the reviews and an estimated total for a number of guests.
+- Register with email or Google.
+
+**Customers**
+- Send a booking request and see the total before sending it.
+- Follow each step, cancel while the request is pending, and report an issue.
+- Pay the full amount by card after the event is completed, and see the payment history.
+- Download a booking confirmation as PDF, save packages in a wishlist, and review a paid event.
+- Apply to become a catering partner.
+
+**Managers**
+- Create, edit and delete their own packages, with menu items and photos.
+- Accept or reject requests, and move events from Confirmed to Completed.
+- See events as a list or a monthly calendar.
+- See revenue, payments, and completed bookings that are not paid yet.
+
+**Admins**
+- Approve or reject partners, and activate or deactivate managers.
+- Search customers and change a customer into a manager or an admin.
+- Manage packages, categories, bookings, reported issues and transactions.
+- See platform numbers and charts.
+
+**Everyone who is logged in**
+- The CaterPro Assistant suggests real packages for an event, a number of guests and a budget. It answers 20 messages per day for each user.
+- Notifications in the dashboard.
+
+The site works on phones, tablets and desktops, and can be installed as an app. It needs an internet connection: nothing private is stored for offline use.
+
+## Tech stack
+
+Next.js (App Router), React, JavaScript, Tailwind CSS, shadcn/ui style components on Base UI, BetterAuth, MongoDB.
+
+## npm packages
+
+| Package | Used for |
+|---|---|
+| `next`, `react`, `react-dom` | The app |
+| `better-auth`, `mongodb` | Login, sessions and tokens, stored in MongoDB |
+| `@base-ui/react`, `class-variance-authority`, `cn` | Dialogs, menus and button styles |
+| `react-hook-form`, `@hookform/resolvers`, `zod` | Forms and validation |
+| `recharts` | Revenue chart |
+| `motion` | Small entry animations |
+| `sonner` | Toast messages |
+| `lucide-react` | Icons |
+| `tailwindcss`, `@tailwindcss/turbopack` | Styles |
+| `eslint`, `eslint-config-next` | Code checks |
+
+## Setup
+
+You need Node.js 22 or newer, a MongoDB database, and the [server](https://github.com/Afrid25/caterpro-server) running.
 
 ```bash
+git clone https://github.com/Afrid25/caterpro-client.git
+cd caterpro-client
+npm install
+cp .env.example .env
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Fill in `.env` before the last command. The site opens on http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+| Command | What it does |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run lint` | Checks the code |
+| `npm run build` | Makes the production build |
+| `npm start` | Runs the production build |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Environment variables
 
-## Learn More
+Names only. `.env.example` explains each one.
 
-To learn more about Next.js, take a look at the following resources:
+- `NEXT_PUBLIC_API_URL`
+- `BETTER_AUTH_URL`
+- `BETTER_AUTH_SECRET`
+- `MONGODB_URI`
+- `GOOGLE_CLIENT_ID`
+- `GOOGLE_CLIENT_SECRET`
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+`BETTER_AUTH_URL` must be the same as `CLIENT_URL` in the server, and both apps must use the same database.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Main API routes
 
-## Deploy on Vercel
+The browser calls the Express API with a short-lived token. The full list is in the [server README](https://github.com/Afrid25/caterpro-server#main-api-routes).
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+| Route | Used for |
+|---|---|
+| `/api/auth/*` (this app) | Register, login, logout, session and token |
+| `/api/packages`, `/api/categories`, `/api/reviews` | Public pages |
+| `/api/bookings`, `/api/payments` | Requests, events and payments |
+| `/api/stats`, `/api/notifications`, `/api/wishlist` | Dashboards |
+| `/api/assistant` | CaterPro Assistant |
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# caterpro-client
+## Test payment
+
+Payments run in Stripe test mode. No real money moves. On the Stripe page use:
+
+- Card number: `4242 4242 4242 4242`
+- Expiry: any future date
+- CVC: any three digits
