@@ -8,7 +8,7 @@ import { authClient } from "@/lib/authClient";
 /** The session user for client components. For looks only: the server decides what a user may do. */
 export function useAccount() {
   const router = useRouter();
-  const { data, isPending } = authClient.useSession();
+  const { data, isPending, refetch } = authClient.useSession();
 
   async function logout() {
     const { error } = await authClient.signOut().catch((cause) => ({ error: cause }));
@@ -22,5 +22,5 @@ export function useAccount() {
     router.refresh();
   }
 
-  return { user: data?.user ?? null, isLoading: isPending, logout };
+  return { user: data?.user ?? null, isLoading: isPending, logout, refresh: refetch };
 }
