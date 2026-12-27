@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { ErrorState } from "@/components/shared/ErrorState";
+import { Facts } from "@/components/shared/Facts";
 import { Photo } from "@/components/shared/Photo";
 import { PlateMotif } from "@/components/shared/PlateMotif";
 import { RowsSkeleton } from "@/components/shared/Skeletons";
@@ -17,22 +18,6 @@ import { MANAGERS_PATH } from "./managerTabs";
 function getBadge({ status, user }) {
   if (status !== "approved") return status;
   return user.isActive ? "active" : "inactive";
-}
-
-function Facts({ title, facts }) {
-  return (
-    <section className="rounded-xl border p-5 shadow-card">
-      <h2 className="text-lg font-semibold">{title}</h2>
-      <dl className="mt-3 grid gap-3">
-        {facts.filter(([, value]) => value).map(([label, value]) => (
-          <div key={label}>
-            <dt className="text-sm text-muted-foreground">{label}</dt>
-            <dd className="break-words whitespace-pre-line">{value}</dd>
-          </div>
-        ))}
-      </dl>
-    </section>
-  );
 }
 
 // TODO S05.1 and S06.1: show the packages, recent bookings and open bookings of this manager.
