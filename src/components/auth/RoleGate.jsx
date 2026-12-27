@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { withReturnPath } from "@/lib/returnPath";
 import { getCurrentUser } from "@/lib/session";
-import { NoticePage } from "./NoticePage";
+import { InactiveNotice } from "./NoticePage";
 
 function GateSkeleton() {
   return (
@@ -17,13 +17,7 @@ async function CheckedContent({ role, children }) {
   const user = await getCurrentUser();
 
   if (!user) redirect(withReturnPath("/login", `/dashboard/${role}`));
-  if (!user.isActive) {
-    return (
-      <NoticePage title="Your account is not active">
-        An admin has turned this account off. Contact CaterPro if you think this is a mistake.
-      </NoticePage>
-    );
-  }
+  if (!user.isActive) return <InactiveNotice />;
   if (user.role !== role) redirect("/unauthorized");
 
   return children;

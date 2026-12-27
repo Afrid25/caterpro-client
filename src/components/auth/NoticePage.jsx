@@ -13,3 +13,12 @@ export function NoticePage({ title, children }) {
     </section>
   );
 }
+
+/** For a user whose account an admin has turned off. */
+export function InactiveNotice() {
+  return (
+    <NoticePage title="Your account is not active">
+      An admin has turned this account off. Contact CaterPro if you think this is a mistake.
+    </NoticePage>
+  );
+}
