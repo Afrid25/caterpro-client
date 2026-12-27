@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Logo } from "./Logo";
 import { MobileMenu } from "./MobileMenu";
 import { NavAccount } from "./NavAccount";
@@ -9,7 +10,10 @@ export function Navbar() {
       <div className="page-x flex h-16 items-center justify-between gap-4">
         <Logo />
         <nav aria-label="Main" className="hidden lg:block">
-          <NavLinks />
+          {/* It reads the address, which is not known ahead of time for a page like /packages/[id]. */}
+          <Suspense>
+            <NavLinks />
+          </Suspense>
         </nav>
         <div className="flex items-center gap-2">
           <div className="hidden md:block">
