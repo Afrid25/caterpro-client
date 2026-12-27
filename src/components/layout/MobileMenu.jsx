@@ -4,8 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Dialog } from "@base-ui/react/dialog";
-import { Menu, X } from "lucide-react";
+import { Menu } from "lucide-react";
 import { cn } from "cn";
+import { SideSheet } from "@/components/shared/SideSheet";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { useAccount } from "@/hooks/useAccount";
 import { isActivePath, navLinks, partnerLink } from "./navLinks";
@@ -75,33 +76,25 @@ export function MobileMenu() {
   }
 
   return (
-    <Dialog.Root open={isOpen} onOpenChange={setIsOpen}>
-      <Dialog.Trigger
-        aria-label="Open menu"
-        className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "lg:hidden")}
-      >
-        <Menu aria-hidden="true" className="size-6" />
-      </Dialog.Trigger>
-      <Dialog.Portal>
-        <Dialog.Backdrop className="fixed inset-0 z-50 bg-foreground/50 transition-opacity duration-300 data-ending-style:opacity-0 data-starting-style:opacity-0 motion-reduce:transition-none" />
-        <Dialog.Popup className="fixed inset-y-0 right-0 z-50 flex w-80 max-w-[85vw] flex-col overflow-y-auto overscroll-contain bg-background px-4 pt-[calc(0.625rem+env(safe-area-inset-top))] pb-[calc(1rem+env(safe-area-inset-bottom))] outline-none transition-transform duration-300 ease-out data-ending-style:translate-x-full data-starting-style:translate-x-full motion-reduce:transition-none">
-          <div className="mb-4 flex items-center justify-between pl-3">
-            <Dialog.Title className="text-lg font-semibold">Menu</Dialog.Title>
-            <Dialog.Close
-              aria-label="Close menu"
-              className={buttonVariants({ variant: "ghost", size: "icon" })}
-            >
-              <X aria-hidden="true" className="size-6" />
-            </Dialog.Close>
-          </div>
-          <nav aria-label="Menu">
-            <MenuLinks onNavigate={close} />
-          </nav>
-          <div className="mt-auto border-t pt-4">
-            <MenuAccount user={user} onNavigate={close} onLogout={handleLogout} />
-          </div>
-        </Dialog.Popup>
-      </Dialog.Portal>
-    </Dialog.Root>
+    <SideSheet
+      isOpen={isOpen}
+      onOpenChange={setIsOpen}
+      title="Menu"
+      trigger={
+        <Dialog.Trigger
+          aria-label="Open menu"
+          className={cn(buttonVariants({ variant: "ghost", size: "icon" }), "lg:hidden")}
+        >
+          <Menu aria-hidden="true" className="size-6" />
+        </Dialog.Trigger>
+      }
+    >
+      <nav aria-label="Menu">
+        <MenuLinks onNavigate={close} />
+      </nav>
+      <div className="mt-auto border-t pt-4">
+        <MenuAccount user={user} onNavigate={close} onLogout={handleLogout} />
+      </div>
+    </SideSheet>
   );
 }
