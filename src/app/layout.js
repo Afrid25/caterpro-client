@@ -1,4 +1,5 @@
 import { Bricolage_Grotesque, Figtree, Hind_Siliguri } from "next/font/google";
+import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
 const figtree = Figtree({
@@ -35,7 +36,10 @@ export default function RootLayout({ children }) {
       lang="en"
       className={`${figtree.variable} ${bricolage.variable} ${hindSiliguri.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <Toaster />
+      </body>
     </html>
   );
 }
