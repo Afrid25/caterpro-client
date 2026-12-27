@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Dialog } from "@base-ui/react/dialog";
 import { X } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { useApi } from "@/hooks/useApi";
 import { saveDraft } from "./chatDraft";
 import { ChatInput } from "./ChatInput";
 import { ChatStart } from "./ChatStart";
@@ -11,10 +12,24 @@ import { LoginNotice } from "./LoginNotice";
 import { MessageList } from "./MessageList";
 import { useKeyboardSafeHeight } from "./useKeyboardSafeHeight";
 
+const SHOW_LEFT_FROM = 5;
+
+function MessagesLeft({ usage }) {
+  const left = usage ? Math.max(usage.limit - usage.used, 0) : null;
+  if (left === null || left > SHOW_LEFT_FROM) return null;
+  return (
+    <p role="status" className="mb-2 text-sm text-muted-foreground">
+      {left} of {usage.limit} messages left today
+    </p>
+  );
+}
+
 /** A side panel on desktop, the whole screen on phones. */
 export function AssistantPanel({ user, chat, draft, onDraftChange, isOpen, onOpenChange }) {
   const [needsLogin, setNeedsLogin] = useState(false);
   const height = useKeyboardSafeHeight();
+  // For the first message. After that each answer brings the new count.
+  const { data: firstUsage } = useApi(user ? "/assistant/usage" : null);
   const inputRef = useRef(null);
   const hasStarted = chat.messages.length > 0 || chat.pendingText !== null;
 
@@ -59,6 +74,7 @@ export function AssistantPanel({ user, chat, draft, onDraftChange, isOpen, onOpe
           </div>
           <div className="border-t p-4 pb-[calc(1rem+env(safe-area-inset-bottom))]">
             {needsLogin && <LoginNotice onClose={() => onOpenChange(false)} />}
+            <MessagesLeft usage={chat.usage ?? firstUsage} />
             <ChatInput
               inputRef={inputRef}
               text={draft}

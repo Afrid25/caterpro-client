@@ -16,6 +16,7 @@ export function useAssistant() {
   const [needs, setNeeds] = useState({});
   const [pending, setPending] = useState(null);
   const [error, setError] = useState(null);
+  const [usage, setUsage] = useState(null);
 
   async function send(text, sentNeeds = needs) {
     setPending({ text, needs: sentNeeds });
@@ -32,6 +33,7 @@ export function useAssistant() {
       ]);
       // The server read them from the text, and the next message needs them.
       setNeeds(data.needs);
+      setUsage(data.usage);
       setPending(null);
     } catch (cause) {
       setError(cause);
@@ -40,7 +42,7 @@ export function useAssistant() {
 
   return {
     messages,
-    needs,
+    usage,
     pendingText: pending?.text ?? null,
     isSending: Boolean(pending) && !error,
     error,

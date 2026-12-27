@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { cn } from "cn";
 import { ChatError } from "./ChatError";
+import { SuggestionCard } from "./SuggestionCard";
 
 // React shows `text` as plain text, so HTML in an answer stays harmless letters.
 function Bubble({ from, children }) {
@@ -54,6 +55,14 @@ export function MessageList({ chat, onClose }) {
         {messages.map((message, index) => (
           <li key={message.id} ref={pendingText === null && index === lastQuestion ? newestRef : null} className="grid scroll-mt-4 gap-3">
             <Bubble from={message.from}>{message.text}</Bubble>
+            {message.suggestions?.map((suggestion) => (
+              <SuggestionCard
+                key={suggestion.package.id}
+                suggestion={suggestion}
+                guests={message.needs.guests}
+                onOpen={onClose}
+              />
+            ))}
           </li>
         ))}
       </ul>
