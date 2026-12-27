@@ -30,3 +30,18 @@ const timeFormat = new Intl.DateTimeFormat("en-US", {
 export function formatDateTime(value) {
   return `${formatDate(value)}, ${timeFormat.format(new Date(value))}`;
 }
+
+const shortTakaFormat = new Intl.NumberFormat("en-US", { notation: "compact", maximumFractionDigits: 1 });
+
+/** 40000 gives ৳40K. Only for the axis of a chart. */
+export function formatShortTaka(amount) {
+  return `৳${shortTakaFormat.format(amount)}`;
+}
+
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+/** 2027-01 gives Jan 2027. Built from the text, so no time zone can move it. */
+export function formatMonth(month) {
+  const [year, number] = month.split("-");
+  return `${MONTHS[Number(number) - 1]} ${year}`;
+}
