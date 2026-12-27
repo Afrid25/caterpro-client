@@ -22,7 +22,7 @@ function getColumns(onChanged) {
       header: "",
       align: "right",
       render: (booking) => (
-        <div className="mt-2 flex flex-wrap gap-2 md:mt-0 md:flex-nowrap md:justify-end">
+        <div className="mt-2 flex flex-wrap gap-2 md:mt-0 md:flex-col md:items-end xl:flex-row xl:flex-nowrap xl:justify-end">
           {booking.status === "pending" && <CancelBooking booking={booking} onChanged={onChanged} />}
           <Link
             href={`${CUSTOMER_BOOKINGS_PATH}/${booking.id}`}

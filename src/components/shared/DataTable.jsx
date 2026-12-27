@@ -6,6 +6,7 @@ import { cn } from "cn";
  *
  * `columns`: `{ key, header, render?, align?, isCardTitle? }`. Without `render`, `row[key]` is shown.
  * A column with an empty `header`, such as the actions, gets the full card width.
+ * On a table that scrolls it stays at the right edge, so its buttons are always in view.
  */
 export function DataTable({ caption, columns, rows, getRowId = (row) => row.id }) {
   return (
@@ -22,7 +23,8 @@ export function DataTable({ caption, columns, rows, getRowId = (row) => row.id }
                 scope="col"
                 className={cn(
                   "px-4 py-3 text-sm font-medium whitespace-nowrap text-muted-foreground",
-                  align === "right" && "text-right"
+                  align === "right" && "text-right",
+                  !header && "md:sticky md:right-0 md:bg-muted"
                 )}
               >
                 {header || <span className="sr-only">Actions</span>}
@@ -59,7 +61,8 @@ function Cell({ column, row }) {
         "min-w-0 md:table-cell md:px-4 md:py-3 md:align-middle",
         hasLabel && "flex items-start justify-between gap-4",
         isCardTitle && "text-lg font-semibold md:text-base md:font-medium",
-        align === "right" && "md:text-right"
+        align === "right" && "md:text-right",
+        !header && "md:sticky md:right-0 md:bg-background"
       )}
     >
       {hasLabel && (

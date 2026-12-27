@@ -18,9 +18,17 @@ const COLUMNS = [
     isCardTitle: true,
     render: (booking) => <PackageCell booking={booking} />,
   },
-  { key: "customer", header: "Customer", render: ({ customer }) => <p className="md:max-w-40">{customer?.name}</p> },
+  {
+    key: "customer",
+    header: "Customer and location",
+    render: ({ customer, location }) => (
+      <div className="md:max-w-48">
+        <p>{customer?.name}</p>
+        <p className="text-sm text-muted-foreground">{location}</p>
+      </div>
+    ),
+  },
   { key: "date", header: "Date and guests", render: (booking) => <DateCell booking={booking} /> },
-  { key: "location", header: "Location", render: ({ location }) => <p className="md:max-w-44">{location}</p> },
   { key: "total", header: "Total", render: ({ total }) => formatTaka(total) },
   { key: "status", header: "Status and payment", render: (booking) => <StatusCell booking={booking} /> },
   {
