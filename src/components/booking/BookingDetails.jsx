@@ -55,7 +55,6 @@ function Price({ booking }) {
   );
 }
 
-/** Only for money that arrived. Before that, the badge at the top says enough. */
 /** The review that the customer wrote, for all three roles. */
 function Review({ review }) {
   if (!review) return null;
@@ -69,6 +68,7 @@ function Review({ review }) {
   );
 }
 
+/** Only for money that arrived. Before that, the badge at the top says enough. */
 function Payment({ payment }) {
   if (!payment?.paidAt) return null;
   return (

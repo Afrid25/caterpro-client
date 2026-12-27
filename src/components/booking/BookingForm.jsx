@@ -17,7 +17,6 @@ import { getSentRequestHref } from "./bookingPaths";
 import { PackageGone } from "./PackageGone";
 import { getLiveTotal, TotalBar, TotalPanel } from "./TotalPanel";
 
-
 // The package was hidden, removed or switched off while the form was open.
 const PACKAGE_GONE_CODES = ["PACKAGE_UNAVAILABLE", "NOT_FOUND"];
 

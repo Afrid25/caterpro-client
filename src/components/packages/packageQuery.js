@@ -1,6 +1,6 @@
 import { MAX_GUESTS, MAX_PRICE, MAX_SEARCH_LENGTH } from "@/lib/constants";
 
-export const PACKAGES_PATH = "/packages";
+const PACKAGES_PATH = "/packages";
 export const PACKAGES_PER_PAGE = 9;
 
 /** The first one is the default, so it stays out of the address. */
