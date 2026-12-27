@@ -18,7 +18,17 @@ function AdminStatus({ booking }) {
 }
 
 const COLUMNS = [
-  { key: "package", header: "Package", isCardTitle: true, render: (booking) => <PackageCell booking={booking} /> },
+  {
+    key: "package",
+    header: "Package",
+    isCardTitle: true,
+    // Narrower than in other lists, so the payment badge stays in view next to the button.
+    render: (booking) => (
+      <div className="md:max-w-52">
+        <PackageCell booking={booking} />
+      </div>
+    ),
+  },
   {
     key: "people",
     header: "Customer and caterer",
