@@ -3,7 +3,7 @@ import { Facts } from "@/components/shared/Facts";
 import { MenuList } from "@/components/shared/MenuList";
 import { PlatePhoto } from "@/components/shared/PlatePhoto";
 import { StatusBadge } from "@/components/shared/StatusBadge";
-import { formatDate, formatTaka } from "@/lib/format";
+import { formatDate, formatDateTime, formatTaka } from "@/lib/format";
 import { BookingProgress } from "./BookingProgress";
 
 function Header({ booking, children }) {
@@ -50,6 +50,22 @@ function Price({ booking }) {
   );
 }
 
+/** Only for money that arrived. Before that, the badge at the top says enough. */
+function Payment({ payment }) {
+  if (!payment?.paidAt) return null;
+  return (
+    <Facts
+      title="Payment"
+      facts={[
+        ["Transaction ID", payment.transactionId],
+        ["Method", payment.method],
+        ["Paid on", formatDateTime(payment.paidAt)],
+        ["Refunded on", payment.refundedAt && formatDateTime(payment.refundedAt)],
+      ]}
+    />
+  );
+}
+
 /**
  * One booking for every role. It reads the copy of the package that the booking holds.
  * `contact` is `{ title, facts }` of the other side, `people` names both sides in the timeline,
@@ -81,6 +97,7 @@ export function BookingDetails({ booking, contact, people, notice, children }) {
         </div>
         <div className="grid grid-cols-[minmax(0,1fr)] gap-5">
           <Price booking={booking} />
+          <Payment payment={booking.payment} />
           <BookingProgress booking={booking} people={people} />
           <Facts {...contact} />
         </div>

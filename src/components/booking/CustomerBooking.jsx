@@ -1,13 +1,14 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
+import { PayButton } from "@/components/payment/PayButton";
+import { PaymentNotice } from "@/components/payment/PaymentNotice";
 import { BookingDetails } from "./BookingDetails";
 import { CUSTOMER_BOOKINGS_PATH } from "./bookingPaths";
 import { BookingScreen } from "./BookingScreen";
 import { CancelBooking } from "./CancelBooking";
 import { SentNotice } from "./SentNotice";
 
-// TODO C13: the pay button, when `canPay` is true.
 /** One booking for its customer. The buttons follow the flags of the server. */
 export function CustomerBooking() {
   const sentKind = useSearchParams().get("new");
@@ -25,8 +26,14 @@ export function CustomerBooking() {
               ["Phone", booking.manager?.contactNumber],
             ],
           }}
-          notice={booking.status === "pending" && <SentNotice kind={sentKind} />}
+          notice={
+            <>
+              {booking.status === "pending" && <SentNotice kind={sentKind} />}
+              {booking.canPay && <PaymentNotice payment={booking.payment} isChecking={isLoading} onCheck={refetch} />}
+            </>
+          }
         >
+          {booking.canPay && <PayButton booking={booking} isDisabled={isLoading} onChanged={refetch} />}
           {booking.canCancel && <CancelBooking booking={booking} isDisabled={isLoading} onChanged={refetch} />}
         </BookingDetails>
       )}
