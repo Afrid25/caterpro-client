@@ -1,9 +1,9 @@
-import { House, Store } from "lucide-react";
+import { House, Store, UtensilsCrossed } from "lucide-react";
 
 // A link is added in the step that builds its page, so no link ever opens a missing page.
 const ROLE_LINKS = {
   customer: [],
-  manager: [],
+  manager: [{ href: "/dashboard/manager/packages", label: "Packages", Icon: UtensilsCrossed }],
   admin: [{ href: "/dashboard/admin/managers", label: "Managers", Icon: Store }],
 };
 
