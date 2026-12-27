@@ -1,4 +1,5 @@
 import { BottomTabs } from "@/components/layout/BottomTabs";
+import { Footer } from "@/components/layout/Footer";
 import { Navbar } from "@/components/layout/Navbar";
 
 export default function SiteLayout({ children }) {
@@ -14,6 +15,7 @@ export default function SiteLayout({ children }) {
       <main id="content" tabIndex={-1} className="flex-1 outline-none">
         {children}
       </main>
+      <Footer />
       <BottomTabs />
     </div>
   );
