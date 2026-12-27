@@ -1,4 +1,5 @@
 import { Bricolage_Grotesque, Figtree, Hind_Siliguri } from "next/font/google";
+import { WishlistProvider } from "@/components/wishlist/WishlistProvider";
 import { Toaster } from "@/components/ui/sonner";
 import "./globals.css";
 
@@ -37,7 +38,7 @@ export default function RootLayout({ children }) {
       className={`${figtree.variable} ${bricolage.variable} ${hindSiliguri.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        {children}
+        <WishlistProvider>{children}</WishlistProvider>
         <Toaster />
       </body>
     </html>

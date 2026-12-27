@@ -6,8 +6,8 @@ import { buttonVariants } from "@/components/ui/button";
 import { getClearedView, getPackagesHref, getPlanQuery, PACKAGES_PER_PAGE } from "./packageQuery";
 
 // The dashboard has less room than the public page, so the width of the list counts too.
-const GRID = "grid gap-5 md:@md:grid-cols-2 lg:@2xl:grid-cols-3";
-const CARD_SIZES = "(min-width: 1024px) 290px, (min-width: 768px) 50vw, 100vw";
+export const GRID = "grid gap-5 md:@md:grid-cols-2 lg:@2xl:grid-cols-3";
+export const CARD_SIZES = "(min-width: 1024px) 290px, (min-width: 768px) 50vw, 100vw";
 const SKELETONS = Array.from({ length: PACKAGES_PER_PAGE }, (_, index) => index);
 
 export function PackageGridSkeleton() {

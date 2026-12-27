@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Users } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { WishlistButton } from "@/components/wishlist/WishlistButton";
 import { formatTaka } from "@/lib/format";
 import { cn } from "cn";
 import { Photo } from "./Photo";
@@ -28,13 +29,17 @@ function CardPhoto({ image, isAvailable, sizes }) {
   );
 }
 
-/** `item` is a PackageCard from the API contract. `query` goes along to the details page. */
+/**
+ * `item` is a PackageCard from the API contract. `query` goes along to the details page.
+ * Only the wishlist can hold one with `isPublic: false`. Its details page does not open.
+ */
 export function PackageCard({ item, query = "", sizes = "(min-width: 1024px) 25vw, (min-width: 768px) 50vw, 100vw" }) {
-  const { id, name, shortDescription, image, category, pricePerPerson, minGuests, isAvailable } = item;
+  const { id, name, shortDescription, image, category, pricePerPerson, minGuests, isAvailable, isPublic = true } = item;
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
-      <CardPhoto image={image} isAvailable={isAvailable} sizes={sizes} />
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border bg-card shadow-card transition-transform duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
+      <CardPhoto image={image} isAvailable={isAvailable && isPublic} sizes={sizes} />
+      <WishlistButton packageId={id} packageName={name} className="absolute top-2 right-2" />
       <div className="flex flex-1 flex-col p-4">
         {category && <p className="text-sm font-medium text-muted-foreground">{category.name}</p>}
         <h3 className="mt-1 line-clamp-2 text-lg font-semibold break-words">{name}</h3>
@@ -48,13 +53,17 @@ export function PackageCard({ item, query = "", sizes = "(min-width: 1024px) 25v
             <Users aria-hidden="true" className="size-4 shrink-0" />
             From {minGuests} guests
           </p>
-          <Link
-            href={`/packages/${id}${query && `?${query}`}`}
-            aria-label={`View details of ${name}`}
-            className={cn(buttonVariants({ variant: "outline" }), "mt-4 w-full")}
-          >
-            View details
-          </Link>
+          {isPublic ? (
+            <Link
+              href={`/packages/${id}${query && `?${query}`}`}
+              aria-label={`View details of ${name}`}
+              className={cn(buttonVariants({ variant: "outline" }), "mt-4 w-full")}
+            >
+              View details
+            </Link>
+          ) : (
+            <p className="mt-4 text-sm text-muted-foreground">This package is not offered at the moment.</p>
+          )}
         </div>
       </div>
     </article>

@@ -1,6 +1,7 @@
 import {
   CalendarCheck,
   CalendarDays,
+  Heart,
   House,
   Inbox,
   LayoutDashboard,
@@ -21,6 +22,7 @@ const ROLE_LINKS = {
     { href: EXPLORE_PATH, label: "Explore", Icon: UtensilsCrossed },
     { href: "/dashboard/customer/bookings", label: "Bookings", Icon: CalendarCheck },
     { href: "/dashboard/customer/payments", label: "Payments", Icon: ReceiptText },
+    { href: "/dashboard/customer/wishlist", label: "Wishlist", Icon: Heart },
     { href: "/dashboard/customer/profile", label: "Profile", Icon: UserRound },
   ],
   manager: [
