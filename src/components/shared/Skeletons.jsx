@@ -2,7 +2,7 @@ import { cn } from "cn";
 
 export function Skeleton({ className }) {
   return (
-    <div className={cn("animate-pulse rounded-lg bg-muted motion-reduce:animate-none", className)} />
+    <div className={cn("animate-pulse rounded-lg bg-skeleton motion-reduce:animate-none", className)} />
   );
 }
 

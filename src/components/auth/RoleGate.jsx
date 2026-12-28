@@ -9,7 +9,7 @@ function GateSkeleton() {
   return (
     <div role="status" className="page-x py-14">
       <span className="sr-only">Loading</span>
-      <div className="h-10 w-56 animate-pulse rounded-lg bg-muted motion-reduce:animate-none" />
+      <div className="h-10 w-56 animate-pulse rounded-lg bg-skeleton motion-reduce:animate-none" />
     </div>
   );
 }

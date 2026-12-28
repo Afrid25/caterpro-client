@@ -16,7 +16,7 @@ function getInitials(name = "") {
 
 export function UserAvatar({ user }) {
   return (
-    <Avatar.Root className="inline-flex size-10 items-center justify-center overflow-hidden rounded-full border bg-muted text-sm font-semibold select-none">
+    <Avatar.Root className="inline-flex size-10 items-center justify-center overflow-hidden rounded-full border bg-muted text-foreground text-sm font-semibold select-none">
       {user.image && (
         <Avatar.Image src={getPhotoUrl(user.image)} alt="" referrerPolicy="no-referrer" className="size-full object-cover" />
       )}
