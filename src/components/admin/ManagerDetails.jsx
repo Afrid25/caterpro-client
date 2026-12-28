@@ -59,7 +59,7 @@ function Details({ manager, onChanged }) {
   return (
     <>
       <div className="flex flex-col gap-5 md:flex-row md:items-start">
-        <div className="relative flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-muted md:w-64">
+        <div className="relative flex aspect-[4/3] w-full shrink-0 items-center justify-center overflow-hidden rounded-xl bg-skeleton md:w-64">
           <Photo
             src={image}
             alt={`Photo of ${businessName}`}

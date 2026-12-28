@@ -17,7 +17,7 @@ export function Gallery({ images, name }) {
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3">
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-muted">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-skeleton">
         <Photo
           src={images[current]}
           alt={`${name}, photo ${current + 1} of ${images.length}`}
