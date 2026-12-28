@@ -16,39 +16,70 @@ import {
 
 export const EXPLORE_PATH = "/dashboard/customer/packages";
 
+// Groups in the order of the sidebar. The phone tab bar shows the first four links of all groups together.
 // A link is added in the step that builds its page, so no link ever opens a missing page.
-const ROLE_LINKS = {
+const ROLE_GROUPS = {
   customer: [
-    { href: "/dashboard/customer", label: "Overview", Icon: LayoutDashboard },
-    { href: EXPLORE_PATH, label: "Explore", Icon: UtensilsCrossed },
-    { href: "/dashboard/customer/bookings", label: "Bookings", Icon: CalendarCheck },
-    { href: "/dashboard/customer/payments", label: "Payments", Icon: ReceiptText },
-    { href: "/dashboard/customer/wishlist", label: "Wishlist", Icon: Heart },
-    { href: "/dashboard/customer/profile", label: "Profile", Icon: UserRound },
+    { links: [{ href: "/dashboard/customer", label: "Overview", Icon: LayoutDashboard }] },
+    {
+      title: "Events",
+      links: [
+        { href: EXPLORE_PATH, label: "Explore", Icon: UtensilsCrossed },
+        { href: "/dashboard/customer/bookings", label: "Bookings", Icon: CalendarCheck },
+        { href: "/dashboard/customer/payments", label: "Payments", Icon: ReceiptText },
+        { href: "/dashboard/customer/wishlist", label: "Wishlist", Icon: Heart },
+      ],
+    },
+    { title: "Account", links: [{ href: "/dashboard/customer/profile", label: "Profile", Icon: UserRound }] },
   ],
   manager: [
-    { href: "/dashboard/manager", label: "Overview", Icon: LayoutDashboard },
-    { href: "/dashboard/manager/bookings", label: "Requests", Icon: Inbox },
-    { href: "/dashboard/manager/events", label: "Events", Icon: CalendarDays },
-    { href: "/dashboard/manager/packages", label: "Packages", Icon: UtensilsCrossed },
-    { href: "/dashboard/manager/payments", label: "Payments", Icon: ReceiptText },
-    { href: "/dashboard/manager/profile", label: "Profile", Icon: UserRound },
+    { links: [{ href: "/dashboard/manager", label: "Overview", Icon: LayoutDashboard }] },
+    {
+      title: "Work",
+      links: [
+        { href: "/dashboard/manager/bookings", label: "Requests", Icon: Inbox },
+        { href: "/dashboard/manager/events", label: "Events", Icon: CalendarDays },
+        { href: "/dashboard/manager/packages", label: "Packages", Icon: UtensilsCrossed },
+        { href: "/dashboard/manager/payments", label: "Payments", Icon: ReceiptText },
+      ],
+    },
+    { title: "Account", links: [{ href: "/dashboard/manager/profile", label: "Profile", Icon: UserRound }] },
   ],
   admin: [
-    { href: "/dashboard/admin", label: "Overview", Icon: LayoutDashboard },
-    { href: "/dashboard/admin/managers", label: "Managers", Icon: Store },
-    { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
-    { href: "/dashboard/admin/packages", label: "Packages", Icon: UtensilsCrossed },
-    { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags },
-    { href: "/dashboard/admin/bookings", label: "Bookings", Icon: CalendarCheck },
-    { href: "/dashboard/admin/transactions", label: "Transactions", Icon: ReceiptText },
-    { href: "/dashboard/admin/settings", label: "Settings", Icon: Settings },
+    { links: [{ href: "/dashboard/admin", label: "Overview", Icon: LayoutDashboard }] },
+    {
+      title: "People",
+      links: [
+        { href: "/dashboard/admin/managers", label: "Managers", Icon: Store },
+        { href: "/dashboard/admin/customers", label: "Customers", Icon: Users },
+      ],
+    },
+    {
+      title: "Catalog",
+      links: [
+        { href: "/dashboard/admin/packages", label: "Packages", Icon: UtensilsCrossed },
+        { href: "/dashboard/admin/categories", label: "Categories", Icon: Tags },
+      ],
+    },
+    {
+      title: "Business",
+      links: [
+        { href: "/dashboard/admin/bookings", label: "Bookings", Icon: CalendarCheck },
+        { href: "/dashboard/admin/transactions", label: "Transactions", Icon: ReceiptText },
+      ],
+    },
+    { title: "System", links: [{ href: "/dashboard/admin/settings", label: "Settings", Icon: Settings }] },
   ],
 };
 
 const SITE_LINK = { href: "/", label: "Home", Icon: House };
 
-/** For looks only. `RoleGate` and Express decide what a user may open. */
+/** The links of a role under their headings: `[{ title, links }]`. The first group has no title. */
+export function getDashboardGroups(user) {
+  return ROLE_GROUPS[user?.role] ?? [];
+}
+
+/** The same links as one flat list, with Home. For looks only: `RoleGate` and Express decide what a user may open. */
 export function getDashboardLinks(user) {
-  return [...(ROLE_LINKS[user?.role] ?? []), SITE_LINK];
+  return [...getDashboardGroups(user).flatMap(({ links }) => links), SITE_LINK];
 }

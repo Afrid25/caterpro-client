@@ -1,10 +1,11 @@
 "use client";
 
 import { Tooltip } from "@base-ui/react/tooltip";
+import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { Skeleton } from "@/components/shared/Skeletons";
 import { useAccount } from "@/hooks/useAccount";
-import { getDashboardLinks } from "./dashboardLinks";
+import { getDashboardGroups } from "./dashboardLinks";
 import { ProfileSummary } from "./ProfileSummary";
 import { SidebarLink } from "./SidebarItem";
 
@@ -16,6 +17,32 @@ export function SidebarFrame({ children }) {
         <div className="sidebar-panel flex h-full flex-col overflow-hidden rounded-[1rem]">{children}</div>
       </div>
     </aside>
+  );
+}
+
+/** While only icons show, a thin line of the same height takes the place of the heading. */
+function GroupHeading({ id, title }) {
+  return (
+    <p id={id} className="relative flex h-9 items-end px-3 pb-1.5 text-xs font-semibold text-muted-foreground icon-only:items-center icon-only:p-0">
+      <span className="icon-only:sr-only">{title}</span>
+      <span aria-hidden="true" className="hidden h-px flex-1 bg-sidebar-border icon-only:block" />
+    </p>
+  );
+}
+
+function SidebarGroup({ title, links }) {
+  const headingId = title && `sidebar-${title.toLowerCase()}`;
+  return (
+    <>
+      {title && <GroupHeading id={headingId} title={title} />}
+      <ul aria-labelledby={headingId} className="flex flex-col gap-0.5">
+        {links.map((link) => (
+          <li key={link.href} className="relative">
+            <SidebarLink {...link} />
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -33,15 +60,12 @@ export function Sidebar() {
           {isLoading ? (
             <Skeleton className="h-11" />
           ) : (
-            <ul className="flex flex-col gap-1">
-              {getDashboardLinks(user).map((link) => (
-                <li key={link.href} className="relative">
-                  <SidebarLink {...link} />
-                </li>
-              ))}
-            </ul>
+            getDashboardGroups(user).map((group) => <SidebarGroup key={group.title ?? "main"} {...group} />)
           )}
         </nav>
+        <div className="relative shrink-0 px-3 py-2">
+          <SidebarLink href="/" label="Back to site" Icon={ArrowLeft} />
+        </div>
         {user && (
           <div className="shrink-0 border-t border-sidebar-border px-3.5 py-3">
             <ProfileSummary user={user} textClassName="icon-only:sr-only" />
