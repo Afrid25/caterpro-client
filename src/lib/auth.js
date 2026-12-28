@@ -4,7 +4,7 @@ import { APIError, createAuthMiddleware } from "better-auth/api";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
 import { jwt } from "better-auth/plugins";
-import { mongoClient } from "./mongo";
+import { connectMongo, mongoClient } from "./mongo";
 import { signUpSchema } from "./schemas/auth";
 
 // BetterAuth checks only the length of a password. A request can also skip the form.
@@ -47,37 +47,54 @@ const rateLimit = {
   },
 };
 
-export const auth = betterAuth({
-  // An https address also makes BetterAuth mark its cookies as Secure.
-  baseURL: readSiteOrigin(),
-  secret: process.env.BETTER_AUTH_SECRET,
-  database: mongodbAdapter(mongoClient.db(), { client: mongoClient }),
-  emailAndPassword: { enabled: true, minPasswordLength: 8 },
-  socialProviders: {
-    google: {
-      clientId: process.env.GOOGLE_CLIENT_ID,
-      clientSecret: process.env.GOOGLE_CLIENT_SECRET,
-      prompt: "select_account",
+// Read at load, so a wrong address stops the build and not a visitor.
+const siteOrigin = readSiteOrigin();
+
+function createAuth() {
+  return betterAuth({
+    // An https address also makes BetterAuth mark its cookies as Secure.
+    baseURL: siteOrigin,
+    secret: process.env.BETTER_AUTH_SECRET,
+    database: mongodbAdapter(mongoClient.db(), { client: mongoClient }),
+    emailAndPassword: { enabled: true, minPasswordLength: 8 },
+    socialProviders: {
+      google: {
+        clientId: process.env.GOOGLE_CLIENT_ID,
+        clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+        prompt: "select_account",
+      },
     },
-  },
-  user: {
-    additionalFields: {
-      // `input: false` means no request can set these. Only the server changes them.
-      role: { type: "string", defaultValue: "customer", input: false },
-      isActive: { type: "boolean", defaultValue: true, input: false },
-      phone: { type: "string", required: false },
-      address: { type: "string", required: false, input: false },
+    user: {
+      additionalFields: {
+        // `input: false` means no request can set these. Only the server changes them.
+        role: { type: "string", defaultValue: "customer", input: false },
+        isActive: { type: "boolean", defaultValue: true, input: false },
+        phone: { type: "string", required: false },
+        address: { type: "string", required: false, input: false },
+      },
     },
-  },
-  // Profile changes go through Express, which validates them.
-  disabledPaths: ["/update-user"],
-  hooks: { before: checkSignUp },
-  rateLimit,
-  onAPIError: { errorURL: "/login" },
-  plugins: [
-    // No role in the token. Express reads the current role from the database.
-    jwt({ jwt: { definePayload: ({ user }) => ({ email: user.email }) } }),
-    // Must stay last.
-    nextCookies(),
-  ],
-});
+    // Profile changes go through Express, which validates them.
+    disabledPaths: ["/update-user"],
+    hooks: { before: checkSignUp },
+    rateLimit,
+    onAPIError: { errorURL: "/login" },
+    plugins: [
+      // No role in the token. Express reads the current role from the database.
+      jwt({ jwt: { definePayload: ({ user }) => ({ email: user.email }) } }),
+      // Must stay last.
+      nextCookies(),
+    ],
+  });
+}
+
+let auth = null;
+
+/**
+ * BetterAuth with a connected database. Creating it starts the index builds, and a build that
+ * finds a closed connection is not tried again, so the connection must come first.
+ */
+export async function getAuth() {
+  await connectMongo();
+  auth ??= createAuth();
+  return auth;
+}
