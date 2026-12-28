@@ -20,7 +20,7 @@ export function EventCard({ booking, onChanged }) {
   const { id, eventType, eventDate, customer, guests, location, total, package: item } = booking;
 
   return (
-    <article className="flex h-full flex-col gap-4 rounded-xl border p-5 shadow-card">
+    <article className="flex h-full flex-col gap-4 rounded-xl border bg-card p-5 shadow-card">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <div className="min-w-0">
           <h2 className="text-lg font-semibold">{formatDate(eventDate)}</h2>

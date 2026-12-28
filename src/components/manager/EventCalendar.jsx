@@ -88,7 +88,7 @@ function DayCell({ date, events }) {
 
 function MonthGrid({ month, eventsOf }) {
   return (
-    <table className="hidden w-full table-fixed border-collapse md:table">
+    <table className="hidden w-full table-fixed bg-card border-collapse md:table">
       <caption className="sr-only">Events in {formatMonth(month)}</caption>
       <thead>
         <tr>
@@ -124,7 +124,7 @@ function DayList({ eventsOf }) {
               <li key={id}>
                 <Link
                   href={`${REQUESTS_PATH}/${id}`}
-                  className={cn("flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3", linkStyles)}
+                  className={cn("flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-card p-3", linkStyles)}
                 >
                   <span className="min-w-0 break-words">
                     <span className="block font-medium">{eventType}</span>

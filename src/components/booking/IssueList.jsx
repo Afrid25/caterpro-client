@@ -6,7 +6,7 @@ export function IssueList({ issues, renderAction }) {
   if (!issues.length) return null;
 
   return (
-    <section className="rounded-xl border p-5 shadow-card">
+    <section className="rounded-xl border bg-card p-5 shadow-card">
       <h2 className="text-lg font-semibold">Reported issues</h2>
       <ul className="mt-2 divide-y">
         {issues.toReversed().map((issue) => (

@@ -11,7 +11,7 @@ import { SidebarLink } from "./SidebarItem";
 /** The empty floating panel. It also stands in while the sidebar loads. */
 export function SidebarFrame({ children }) {
   return (
-    <aside className="hidden md:block">
+    <aside className="relative z-41 hidden md:block">
       <div className="sticky top-0 h-dvh py-3 pl-3">
         <div className="sidebar-panel flex h-full flex-col overflow-hidden rounded-[1rem]">{children}</div>
       </div>

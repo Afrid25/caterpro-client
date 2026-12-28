@@ -11,7 +11,7 @@ export function FilterPanel({ activeCount, ...filterProps }) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <aside aria-label="Filters" className="hidden rounded-xl border p-4 md:block lg:sticky lg:top-24 lg:self-start">
+    <aside aria-label="Filters" className="hidden rounded-xl border bg-card p-4 md:block lg:sticky lg:top-24 lg:self-start">
       <Button
         variant="ghost"
         aria-expanded={isOpen}

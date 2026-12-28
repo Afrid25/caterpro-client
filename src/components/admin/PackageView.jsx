@@ -42,7 +42,7 @@ function Details({ item, onChanged }) {
           ]}
         />
       </div>
-      <section className="rounded-xl border p-5 shadow-card">
+      <section className="rounded-xl border bg-card p-5 shadow-card">
         <h2 className="mb-4 text-lg font-semibold">Menu</h2>
         <MenuList items={item.menuItems} />
       </section>

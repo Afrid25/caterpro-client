@@ -8,15 +8,15 @@ import { useAccount } from "@/hooks/useAccount";
 import { getDashboardLinks } from "./dashboardLinks";
 import { NotificationBell } from "./NotificationBell";
 
-/** The name of the open section, the notifications and the profile menu. Each page has its own `h1`. */
+/** A bar on phones, a floating card from tablet up. It has the name of the open section, the notifications and the profile menu. Each page has its own `h1`. */
 export function DashboardHeader() {
   const pathname = usePathname();
   const { user } = useAccount();
   const section = getDashboardLinks(user).find(({ href }) => isActivePath(pathname, href));
 
   return (
-    <header className="sticky top-0 z-40 border-b bg-background pt-[env(safe-area-inset-top)]">
-      <div className="flex h-16 items-center gap-3 px-4 md:px-6 lg:px-8">
+    <header className="sticky top-0 z-40 bg-card pt-[env(safe-area-inset-top)] md:bg-page md:px-6 md:pt-3 lg:px-8">
+      <div className="flex h-16 items-center gap-3 border-b bg-card px-4 md:rounded-xl md:border md:px-5 md:shadow-card">
         <Logo className="lg:hidden" />
         <p className="min-w-0 flex-1 truncate font-heading text-xl font-bold max-lg:border-l max-lg:pl-4">
           {section?.label ?? "Dashboard"}

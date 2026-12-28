@@ -45,7 +45,7 @@ function Rejection({ reason }) {
 function Price({ booking }) {
   const { pricePerPerson, guests, total } = booking;
   return (
-    <section className="rounded-xl border p-5 shadow-card">
+    <section className="rounded-xl border bg-card p-5 shadow-card">
       <h2 className="text-lg font-semibold">Total</h2>
       <p className="mt-3 text-muted-foreground">
         {formatTaka(pricePerPerson)} × {guests} guests
@@ -59,7 +59,7 @@ function Price({ booking }) {
 function Review({ review }) {
   if (!review) return null;
   return (
-    <section className="rounded-xl border p-5 shadow-card">
+    <section className="rounded-xl border bg-card p-5 shadow-card">
       <h2 className="mb-3 text-lg font-semibold">Review</h2>
       <Rating value={review.rating} />
       <p className="mt-2 break-words whitespace-pre-line">{review.comment}</p>
@@ -108,7 +108,7 @@ export function BookingDetails({ booking, contact, people, notice, children }) {
               ["Requested on", formatDate(booking.createdAt)],
             ]}
           />
-          <section className="rounded-xl border p-5 shadow-card">
+          <section className="rounded-xl border bg-card p-5 shadow-card">
             <h2 className="mb-4 text-lg font-semibold">Menu</h2>
             <MenuList items={booking.package.menuItems} listClassName="sm:grid-cols-2" />
           </section>

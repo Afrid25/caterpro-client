@@ -7,7 +7,7 @@ import { PhotosField } from "./PhotosField";
 
 export function FormSection({ title, hint, children }) {
   return (
-    <section className="grid gap-5 rounded-xl border p-4 shadow-card md:p-6">
+    <section className="grid gap-5 rounded-xl border bg-card p-4 shadow-card md:p-6">
       <div>
         <h2 className="text-lg font-semibold">{title}</h2>
         {hint && <p className="mt-1 text-sm text-muted-foreground">{hint}</p>}

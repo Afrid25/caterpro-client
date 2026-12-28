@@ -17,7 +17,7 @@ export default function DashboardLayout({ children }) {
         <Sidebar />
       </Suspense>
       <div className="flex min-w-0 flex-1 flex-col">
-        <Suspense fallback={<div className="h-16 border-b" />}>
+        <Suspense fallback={<div className="h-16 md:h-19" />}>
           <DashboardHeader />
         </Suspense>
         <main id="content" tabIndex={-1} className="flex-1 outline-none">

@@ -11,7 +11,7 @@ export function TotalPanel({ item, guests, total, children }) {
   const { name, pricePerPerson, minGuests } = item;
 
   return (
-    <aside aria-label="Total" className="hidden content-start gap-4 rounded-xl border p-5 shadow-card md:grid lg:sticky lg:top-24">
+    <aside aria-label="Total" className="hidden content-start gap-4 rounded-xl border bg-card p-5 shadow-card md:grid lg:sticky lg:top-24">
       <div>
         <p className="font-semibold break-words">{name}</p>
         <p className="mt-1 text-sm text-muted-foreground">

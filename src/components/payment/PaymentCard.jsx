@@ -10,7 +10,7 @@ const TONES = {
 export function PaymentCard({ Icon, tone = "neutral", isSpinning = false, title, text, details, children }) {
   return (
     <section className="page-x py-10 lg:py-16">
-      <div className="mx-auto flex w-full max-w-lg flex-col items-center rounded-xl border p-6 text-center shadow-card md:p-8">
+      <div className="mx-auto flex w-full max-w-lg flex-col items-center rounded-xl border bg-card p-6 text-center shadow-card md:p-8">
         <span className={cn("flex size-16 items-center justify-center rounded-full", TONES[tone])}>
           <Icon aria-hidden="true" className={cn("size-8", isSpinning && "animate-spin motion-reduce:animate-none")} />
         </span>

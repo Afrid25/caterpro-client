@@ -13,7 +13,7 @@ function getKeys(count) {
 /** Same shape as PackageCard. */
 export function PackageCardSkeleton() {
   return (
-    <div className="flex h-full flex-col overflow-hidden rounded-xl border">
+    <div className="flex h-full flex-col overflow-hidden rounded-xl border bg-card">
       <Skeleton className="aspect-[4/3] rounded-none" />
       <div className="flex flex-1 flex-col p-4">
         <Skeleton className="h-4 w-20" />

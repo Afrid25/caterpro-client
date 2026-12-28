@@ -7,7 +7,7 @@ export function EmptyState({ message, Icon = UtensilsCrossed, className, childre
   return (
     <div
       className={cn(
-        "flex flex-col items-center gap-5 rounded-xl border px-6 py-12 text-center",
+        "flex flex-col items-center gap-5 rounded-xl border bg-card px-6 py-12 text-center",
         className
       )}
     >

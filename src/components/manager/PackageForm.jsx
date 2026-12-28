@@ -69,7 +69,7 @@ export function PackageForm({ item, categories, listPath }) {
         <MenuItemsField form={form} onUploadingChange={handleUploadingChange} isUploading={isUploading} />
       </FormSection>
       <ExtraSection form={form} />
-      <div className="sticky bottom-tab-bar z-10 -mx-4 border-t bg-background px-4 py-3 md:bottom-0 md:mx-0 md:px-0">
+      <div className="sticky bottom-tab-bar z-10 -mx-4 border-t bg-page px-4 py-3 md:bottom-0 md:mx-0 md:px-0">
         <Button type="submit" isLoading={isSubmitting} disabled={isUploading || isSaved} className="w-full md:w-auto md:px-8">
           {isUploading ? "Uploading photo" : "Save package"}
         </Button>

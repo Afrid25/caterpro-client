@@ -62,7 +62,7 @@ export function PackageBrowser({ view, result, categories }) {
           <SortSelect value={view.sort} onChange={(sort) => changeView({ sort })} />
         </div>
         {/* Sticks below the page header, which is 4rem high. */}
-        <div className="sticky top-16 z-10 -mx-4 bg-background px-4 py-2 md:hidden">
+        <div className="sticky top-16 z-10 -mx-4 bg-page px-4 py-2 md:hidden">
           <FilterSheet {...filterProps} />
         </div>
         <div

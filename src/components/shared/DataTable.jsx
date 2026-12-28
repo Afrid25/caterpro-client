@@ -11,7 +11,7 @@ import { cn } from "cn";
 export function DataTable({ caption, columns, rows, getRowId = (row) => row.id }) {
   return (
     // `relative` keeps the hidden labels inside the box, or they make the whole page scroll.
-    <div className="relative md:overflow-x-auto md:rounded-xl md:border">
+    <div className="relative md:overflow-x-auto md:rounded-xl md:border md:bg-card md:shadow-card">
       <table role="table" className="block w-full text-left md:table md:border-collapse">
         <caption className="sr-only">{caption}</caption>
         <thead role="rowgroup" className="sr-only md:not-sr-only md:table-header-group md:bg-muted">
@@ -37,7 +37,7 @@ export function DataTable({ caption, columns, rows, getRowId = (row) => row.id }
             <tr
               key={getRowId(row)}
               role="row"
-              className="flex flex-col gap-2 rounded-xl border p-4 shadow-card md:table-row md:rounded-none md:border-0 md:border-t md:p-0 md:shadow-none"
+              className="flex flex-col gap-2 rounded-xl border bg-card p-4 shadow-card md:table-row md:rounded-none md:border-0 md:border-t md:p-0 md:shadow-none"
             >
               {columns.map((column) => (
                 <Cell key={column.key} column={column} row={row} />

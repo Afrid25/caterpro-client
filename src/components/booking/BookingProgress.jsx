@@ -53,7 +53,7 @@ function Step({ step, isCurrent, people }) {
 /** Every change of state, with its time. `people` names the `customer` and the `manager`. */
 export function BookingProgress({ booking, people }) {
   return (
-    <section className="rounded-xl border p-5 shadow-card">
+    <section className="rounded-xl border bg-card p-5 shadow-card">
       <h2 className="text-lg font-semibold">Progress</h2>
       <ol className="mt-4">
         {getSteps(booking).map((step) => (
