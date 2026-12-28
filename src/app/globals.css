@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
-/* Where the dashboard sidebar shows only icons: on tablets. */
+/* Where the dashboard sidebar shows only icons: always on tablets, and on desktop when the user collapsed it. */
 @custom-variant icon-only {
   @media (width < 64rem) {
+    @slot;
+  }
+  &:where([data-sidebar="collapsed"] *) {
     @slot;
   }
 }

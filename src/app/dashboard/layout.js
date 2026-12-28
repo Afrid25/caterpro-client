@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { DashboardHeader } from "@/components/dashboard/DashboardHeader";
+import { DashboardShell } from "@/components/dashboard/DashboardShell";
 import { DashboardTabs } from "@/components/dashboard/DashboardTabs";
 import { PendingListProvider } from "@/components/dashboard/PendingList";
 import { Sidebar, SidebarFrame } from "@/components/dashboard/Sidebar";
@@ -8,7 +9,7 @@ import { Sidebar, SidebarFrame } from "@/components/dashboard/Sidebar";
 export default function DashboardLayout({ children }) {
   return (
     <PendingListProvider>
-      <div className="dashboard-page flex flex-1 flex-col pb-tab-bar md:grid md:grid-cols-[5rem_minmax(0,1fr)] md:pb-0 lg:grid-cols-[17rem_minmax(0,1fr)]">
+      <DashboardShell>
         <a
           href="#content"
           className="sr-only rounded-lg bg-primary px-4 py-3 text-primary-foreground focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
@@ -29,7 +30,7 @@ export default function DashboardLayout({ children }) {
         <Suspense>
           <DashboardTabs />
         </Suspense>
-      </div>
+      </DashboardShell>
     </PendingListProvider>
   );
 }

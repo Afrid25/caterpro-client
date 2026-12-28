@@ -8,7 +8,7 @@ import { useAccount } from "@/hooks/useAccount";
 import { getDashboardGroups, getQuickAction } from "./dashboardLinks";
 import { usePendingCount } from "./PendingList";
 import { ProfileSummary } from "./ProfileSummary";
-import { SidebarAction, SidebarLink } from "./SidebarItem";
+import { SidebarAction, SidebarLink, SidebarToggle } from "./SidebarItem";
 
 /** The empty floating panel. It also stands in while the sidebar loads. */
 export function SidebarFrame({ children }) {
@@ -47,7 +47,7 @@ function SidebarGroup({ title, links, pending }) {
   );
 }
 
-/** Icons on tablets, icons with text on desktop. Phones use `DashboardTabs`. */
+/** Icons on tablets. On desktop also the text, until the user collapses it. Phones use `DashboardTabs`. */
 export function Sidebar() {
   const { user, isLoading } = useAccount();
   const pending = usePendingCount();
@@ -56,11 +56,12 @@ export function Sidebar() {
   return (
     <SidebarFrame>
       <Tooltip.Provider delay={200}>
-        <div className="flex h-18 shrink-0 items-center px-4 pt-2 icon-only:hidden">
-          <Logo isOnDark />
+        <div className="flex h-18 shrink-0 items-center justify-between px-3 pt-2 max-lg:hidden">
+          <Logo isOnDark className="ml-1 icon-only:hidden" />
+          <SidebarToggle />
         </div>
         {quickAction && (
-          <div className="shrink-0 px-3 pt-1 pb-1 icon-only:pt-3">
+          <div className="shrink-0 px-3 pt-1 pb-1 max-lg:pt-3">
             <SidebarAction {...quickAction} />
           </div>
         )}

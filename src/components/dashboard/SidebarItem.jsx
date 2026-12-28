@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Tooltip } from "@base-ui/react/tooltip";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 import { cn } from "cn";
 import { isActivePath } from "@/components/layout/navLinks";
+import { useSidebarCollapsed } from "@/hooks/useSidebarCollapsed";
 
 /** One row of the sidebar. The icon never moves, so the row is the same with and without its text. */
 export const sidebarRowStyles =
@@ -12,17 +14,37 @@ export const sidebarRowStyles =
 
 /** Shows `label` next to the trigger while the sidebar shows only icons. */
 export function SidebarTooltip({ label, children, ...triggerProps }) {
+  const [isCollapsed] = useSidebarCollapsed();
+
   return (
     <Tooltip.Root>
       <Tooltip.Trigger {...triggerProps}>{children}</Tooltip.Trigger>
       <Tooltip.Portal>
-        <Tooltip.Positioner side="right" sideOffset={16} className="z-50 lg:hidden">
+        <Tooltip.Positioner side="right" sideOffset={16} className={cn("z-50", !isCollapsed && "lg:hidden")}>
           <Tooltip.Popup className="rounded-md bg-foreground px-2.5 py-1.5 text-sm font-medium text-background shadow-lg">
             {label}
           </Tooltip.Popup>
         </Tooltip.Positioner>
       </Tooltip.Portal>
     </Tooltip.Root>
+  );
+}
+
+/** Desktop only. Tablets always show icons. */
+export function SidebarToggle() {
+  const [isCollapsed, toggle] = useSidebarCollapsed();
+  const label = isCollapsed ? "Expand sidebar" : "Collapse sidebar";
+  const Icon = isCollapsed ? PanelLeftOpen : PanelLeftClose;
+
+  return (
+    <SidebarTooltip
+      label={label}
+      aria-label={label}
+      onClick={toggle}
+      className={cn(sidebarRowStyles, "w-11 shrink-0 justify-center px-0 text-muted-foreground")}
+    >
+      <Icon aria-hidden="true" className="size-5 shrink-0" />
+    </SidebarTooltip>
   );
 }
 
