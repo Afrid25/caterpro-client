@@ -10,7 +10,7 @@ import { useSidebarCollapsed } from "@/hooks/useSidebarCollapsed";
 
 /** One row of the sidebar. The icon never moves, so the row is the same with and without its text. */
 export const sidebarRowStyles =
-  "flex h-11 w-full min-w-11 cursor-pointer items-center gap-3 rounded-lg px-3 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring motion-reduce:transition-none";
+  "flex h-11 short-desktop:h-9 w-full min-w-11 cursor-pointer items-center gap-3 rounded-lg px-3 outline-none transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 focus-visible:ring-sidebar-ring motion-reduce:transition-none";
 
 /** Shows `label` next to the trigger while the sidebar shows only icons. */
 export function SidebarTooltip({ label, children, ...triggerProps }) {
