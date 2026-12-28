@@ -5,9 +5,10 @@ import { ArrowLeft } from "lucide-react";
 import { Logo } from "@/components/layout/Logo";
 import { Skeleton } from "@/components/shared/Skeletons";
 import { useAccount } from "@/hooks/useAccount";
-import { getDashboardGroups } from "./dashboardLinks";
+import { getDashboardGroups, getQuickAction } from "./dashboardLinks";
+import { usePendingCount } from "./PendingList";
 import { ProfileSummary } from "./ProfileSummary";
-import { SidebarLink } from "./SidebarItem";
+import { SidebarAction, SidebarLink } from "./SidebarItem";
 
 /** The empty floating panel. It also stands in while the sidebar loads. */
 export function SidebarFrame({ children }) {
@@ -30,7 +31,7 @@ function GroupHeading({ id, title }) {
   );
 }
 
-function SidebarGroup({ title, links }) {
+function SidebarGroup({ title, links, pending }) {
   const headingId = title && `sidebar-${title.toLowerCase()}`;
   return (
     <>
@@ -38,7 +39,7 @@ function SidebarGroup({ title, links }) {
       <ul aria-labelledby={headingId} className="flex flex-col gap-0.5">
         {links.map((link) => (
           <li key={link.href} className="relative">
-            <SidebarLink {...link} />
+            <SidebarLink {...link} count={link.href === pending.href ? pending.count : 0} />
           </li>
         ))}
       </ul>
@@ -49,6 +50,8 @@ function SidebarGroup({ title, links }) {
 /** Icons on tablets, icons with text on desktop. Phones use `DashboardTabs`. */
 export function Sidebar() {
   const { user, isLoading } = useAccount();
+  const pending = usePendingCount();
+  const quickAction = getQuickAction(user);
 
   return (
     <SidebarFrame>
@@ -56,11 +59,18 @@ export function Sidebar() {
         <div className="flex h-18 shrink-0 items-center px-4 pt-2 icon-only:hidden">
           <Logo isOnDark />
         </div>
+        {quickAction && (
+          <div className="shrink-0 px-3 pt-1 pb-1 icon-only:pt-3">
+            <SidebarAction {...quickAction} />
+          </div>
+        )}
         <nav aria-label="Dashboard" className="sidebar-scroll min-h-0 flex-1 p-3">
           {isLoading ? (
             <Skeleton className="h-11" />
           ) : (
-            getDashboardGroups(user).map((group) => <SidebarGroup key={group.title ?? "main"} {...group} />)
+            getDashboardGroups(user).map((group) => (
+              <SidebarGroup key={group.title ?? "main"} {...group} pending={pending} />
+            ))
           )}
         </nav>
         <div className="relative shrink-0 px-3 py-2">

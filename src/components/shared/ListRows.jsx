@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useListApi } from "@/components/dashboard/PendingList";
 import { buttonVariants } from "@/components/ui/button";
-import { useApi } from "@/hooks/useApi";
 import { EmptyState } from "./EmptyState";
 import { ErrorState } from "./ErrorState";
 import { Pagination } from "./Pagination";
@@ -34,7 +34,7 @@ function NoRows({ total, getHref, empty, Icon }) {
  * `children` gets `{ rows, refetch }` and draws the rows.
  */
 export function ListRows({ apiPath, getHref, empty, Icon, children }) {
-  const { data, meta, error, isLoading, refetch } = useApi(apiPath);
+  const { data, meta, error, isLoading, refetch } = useListApi(apiPath);
 
   if (error) return <ErrorState error={error} onRetry={refetch} isRetrying={isLoading} />;
   if (!data) return <RowsSkeleton />;

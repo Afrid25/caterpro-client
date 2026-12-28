@@ -26,12 +26,47 @@ export function SidebarTooltip({ label, children, ...triggerProps }) {
   );
 }
 
-export function SidebarLink({ href, label, Icon }) {
+const MAX_SHOWN_COUNT = 99;
+
+/** At the end of the row, or on the corner of the icon while only icons show. */
+function CountBadge({ count, isActive }) {
+  return (
+    <span
+      className={cn(
+        "ml-auto flex h-5.5 min-w-5.5 shrink-0 items-center justify-center rounded-full bg-sidebar-primary px-1.5 text-xs font-semibold text-sidebar-primary-foreground tabular-nums icon-only:absolute icon-only:top-0.5 icon-only:right-0 icon-only:h-4.5 icon-only:min-w-4.5 icon-only:px-1 icon-only:text-[0.6875rem]",
+        isActive && "bg-white text-primary"
+      )}
+    >
+      {count > MAX_SHOWN_COUNT ? `${MAX_SHOWN_COUNT}+` : count}
+      <span className="sr-only"> pending</span>
+    </span>
+  );
+}
+
+/** The main button of a role. White, so the only red row is the open page. */
+export function SidebarAction({ href, label, Icon }) {
+  return (
+    <SidebarTooltip
+      label={label}
+      render={<Link href={href} />}
+      className={cn(
+        sidebarRowStyles,
+        "bg-white font-semibold text-foreground shadow-lg hover:bg-muted hover:text-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-sidebar"
+      )}
+    >
+      <Icon aria-hidden="true" className="size-5 shrink-0" />
+      <span className="truncate icon-only:sr-only">{label}</span>
+    </SidebarTooltip>
+  );
+}
+
+/** `count` is hidden while it is 0. */
+export function SidebarLink({ href, label, Icon, count = 0 }) {
   const isActive = isActivePath(usePathname(), href);
 
   return (
     <SidebarTooltip
-      label={label}
+      label={count > 0 ? `${label}, ${count} pending` : label}
       render={<Link href={href} />}
       aria-current={isActive ? "page" : undefined}
       className={cn(
@@ -42,6 +77,7 @@ export function SidebarLink({ href, label, Icon }) {
     >
       <Icon aria-hidden="true" className="size-5 shrink-0" />
       <span className="truncate icon-only:sr-only">{label}</span>
+      {count > 0 && <CountBadge count={count} isActive={isActive} />}
     </SidebarTooltip>
   );
 }

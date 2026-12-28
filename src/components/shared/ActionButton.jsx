@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { usePendingRefresh } from "@/components/dashboard/PendingList";
 import { Button } from "@/components/ui/button";
 import { apiFetch } from "@/lib/api";
 import { ConfirmDialog } from "./ConfirmDialog";
@@ -40,6 +41,7 @@ export function ActionButton({
 }) {
   const [isOpen, setIsOpen] = useState(false);
   const [text, setText] = useState("");
+  const refreshPending = usePendingRefresh();
 
   async function handleConfirm() {
     const sentBody = textInput ? { ...body, [textInput.name]: readText(text, textInput) } : body;
@@ -52,6 +54,7 @@ export function ActionButton({
       toast.error(error.message);
     }
     setText("");
+    refreshPending();
     onChanged();
   }
 

@@ -1,10 +1,12 @@
 import {
   CalendarCheck,
   CalendarDays,
+  CalendarPlus,
   Heart,
   House,
   Inbox,
   LayoutDashboard,
+  Plus,
   ReceiptText,
   Settings,
   Store,
@@ -72,11 +74,21 @@ const ROLE_GROUPS = {
   ],
 };
 
+// The most common task of a role, as the button at the top of the sidebar. Admins have none.
+const QUICK_ACTIONS = {
+  customer: { href: EXPLORE_PATH, label: "Book an event", Icon: CalendarPlus },
+  manager: { href: "/dashboard/manager/packages/new", label: "Add package", Icon: Plus },
+};
+
 const SITE_LINK = { href: "/", label: "Home", Icon: House };
 
 /** The links of a role under their headings: `[{ title, links }]`. The first group has no title. */
 export function getDashboardGroups(user) {
   return ROLE_GROUPS[user?.role] ?? [];
+}
+
+export function getQuickAction(user) {
+  return QUICK_ACTIONS[user?.role] ?? null;
 }
 
 /** The same links as one flat list, with Home. For looks only: `RoleGate` and Express decide what a user may open. */
